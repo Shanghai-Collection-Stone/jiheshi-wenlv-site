@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>集合石沉浸科技官网</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+<style>
+/* 设计计划：一座落幕前的剧场。墨黑为台，朱红为幕，象牙白为纸；金线只做分隔与编号。
+   首屏是红绸与空台；案例按五个板块逐幕展开，每个项目一张“场刊”卡：海报+参数表。与集团站同一套字体。单一主题。 */
+:root{color-scheme:dark;--ink:#120A0A;--stage:#1D1011;--velvet:#7A0F1E;--red:#C8202B;--ivory:#F5EEE4;--paper:#FBF7F1;--text:#2A1213;--muted:#6D5553;--gold:#D9B865;--line:rgba(217,184,101,.28);
+--display:'Noto Serif SC','Songti SC',serif;--latin:'Cormorant Garamond','Noto Serif SC',serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--ivory);font-family:var(--body);font-size:17px;line-height:1.8}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:88px 0}
+.eyebrow{font-family:var(--latin);letter-spacing:.28em;font-size:15px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.h2{font-size:clamp(28px,3.6vw,46px)}.lead{font-size:18px;color:#D8C3BE;max-width:42em;margin-top:18px}
+.paper{background:var(--ivory);color:var(--text)}.paper .eyebrow{color:var(--red)}.paper .lead{color:var(--muted)}
+.btn{display:inline-block;padding:12px 30px;letter-spacing:.08em;text-decoration:none;border:1px solid var(--gold);color:var(--gold);transition:background .25s,color .25s;font:inherit;background:transparent;cursor:pointer}
+.btn:hover{background:var(--gold);color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{font-size:13px;color:#B79C97;margin-top:16px}.paper .note{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;background:rgba(18,10,10,.94);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.brand b{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.1em}
+.brand span{font-family:var(--latin);font-size:13px;letter-spacing:.28em;color:var(--gold)}
+.nav nav{display:flex;gap:24px;margin-left:auto;overflow-x:auto;white-space:nowrap;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.8;padding:6px 0;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
+.nav nav a:hover{opacity:1;border-color:var(--gold)}
+@media(max-width:700px){.brand span{display:none}.nav nav{gap:16px}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>集合石沉浸科技</b><span>JIHESHI IMMERSIVE</span></a>
+    <nav aria-label="主导航"><a href="#company">公司</a><a href="#craft">能力</a><a href="#works">案例</a><a href="#market">市场</a><a href="#team">团队</a><a href="#contact">合作</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:0}
+.hero .bg{position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 30%,rgba(18,10,10,.72) 52%,rgba(18,10,10,.08) 82%)}
+.hero .wrap{position:relative;padding-top:120px;padding-bottom:110px}
+.hero h1{font-weight:900;font-size:clamp(56px,9vw,120px);letter-spacing:.1em;line-height:1.1}
+.hero .rule{width:110px;height:1px;background:var(--gold);margin:28px 0;transform-origin:left;animation:draw 1.4s ease-out both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero .say{font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,30px);letter-spacing:.24em}
+.hero .pos{max-width:28em;margin-top:18px;color:#D8C3BE}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+@media(max-width:760px){.hero .bg{width:100%}.hero .veil{background:rgba(18,10,10,.78)}}
+</style>
+<section class="hero" id="top">
+  <video class="bg" autoplay muted loop playsinline poster="img/hero.jpg" src="media/hero.mp4" aria-label="沉浸式剧场演出现场：古风街巷、武戏与舞狮"></video>
+  <div class="veil"></div>
+  <div class="wrap">
+    <p class="eyebrow">Jiheshi Immersive Tech &amp; Creative Production</p>
+    <h1>集合石</h1>
+    <div class="rule"></div>
+    <p class="say">沉浸式剧场全案策划与制作</p>
+    <p class="pos">沉浸式体验引领者，提供从策划到落地的全流程解决方案。</p>
+    <div class="acts"><a class="btn" href="#works">看项目案例</a><a class="btn" href="#contact">项目合作</a></div>
+  </div>
+</section>
+
+<style>
+.stats{padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--stage)}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{padding:36px 24px;border-left:1px solid var(--line);text-align:center}.stats li:first-child{border-left:0}
+.stats b{display:block;font-family:var(--latin);font-weight:500;font-size:clamp(34px,4.4vw,56px);color:var(--gold);line-height:1.1}
+.stats span{font-size:14px;color:#D8C3BE;letter-spacing:.08em}
+@media(max-width:640px){.stats ul{grid-template-columns:repeat(2,1fr)}.stats li:nth-child(3){border-left:0}.stats li:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="stats" aria-label="关键数字">
+  <div class="wrap"><ul>
+    <li><b>2014</b><span>团队成立</span></li>
+    <li><b>150</b><span>核心员工（人）</span></li>
+    <li><b>5</b><span>大业务板块</span></li>
+    <li><b>140+</b><span>同步推广的线上平台</span></li>
+  </ul></div>
+</section>
+
+<style>
+.company .g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.company img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{padding:6px 16px;border:1px solid var(--red);color:var(--red);font-size:15px}
+.industry{margin-top:56px;padding-top:36px;border-top:1px solid #E2D4C6;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.industry b{display:block;font-family:var(--latin);font-weight:500;font-size:46px;color:var(--red);line-height:1.1}
+.industry p{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.company .g,.industry{grid-template-columns:1fr}}
+</style>
+<section class="company paper" id="company">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <p class="eyebrow">Enterprise Introduction</p>
+        <h2 class="h2">集合石沉浸科技创意制作公司</h2>
+        <p class="lead">我们是沉浸式艺术创意制作公司。团队成立于 2014 年，拥有核心员工 150 人，专注于创意艺术设计与制作，以创新设计和精湛制作，为市场提供独特且富有感染力的前沿体验解决方案。</p>
+        <div class="tags"><span>沉浸策划</span><span>互动科技</span><span>舞美置景</span><span>数字视觉 AR/VR</span><span>演艺制作</span></div>
+      </div>
+      <img src="img/company.jpg" alt="古风沉浸式空间的中庭效果图">
+    </div>
+    <div class="industry">
+      <div><b>448.1 亿</b><p>沉浸式剧本娱乐行业 2025 年预计市场规模（元），沉浸式剧场是其中发展最快、份额最大的形态。</p></div>
+      <div><b>186.7 亿</b><p>2023 年五一假期全国线下文娱市场消费规模（元），沉浸式剧场娱乐经营场所营业收入同比增长 450%。</p></div>
+      <div><b>400%+</b><p>2018 至 2021 年，沉浸式剧场类经营场所总体数量的增长幅度。</p></div>
+    </div>
+    <p class="note">行业数据引自《中国沉浸式剧场娱乐行业发展现状分析与投资前景预测报告（2023–2030 年）》及中国文化娱乐行业协会测算。</p>
+  </div>
+</section>
+
+<style>
+.craft .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.mod{padding:32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.mod:hover{background:var(--stage)}
+.mod em{font-family:var(--latin);font-style:normal;color:var(--gold);letter-spacing:.2em;font-size:15px}
+.mod h3{font-size:23px;margin:6px 0 14px}
+.flow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px}
+.flow span{padding:5px 14px;border:1px solid rgba(245,238,228,.3)}.flow i{color:var(--gold);font-style:normal}
+.mod p{font-size:15px;color:#C9B2AD;margin-top:12px}
+.proc{margin-top:56px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+.proc figure{margin:0;position:relative;overflow:hidden;background:var(--paper)}
+.proc img{width:100%;height:100%;object-fit:cover}
+.proc figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 12px;background:linear-gradient(0deg,rgba(18,10,10,.92),transparent);font-size:15px}
+@media(max-width:860px){.craft .mods,.proc{grid-template-columns:1fr}}
+</style>
+<section class="craft" id="craft">
+  <div class="wrap">
+    <p class="eyebrow">Capabilities</p>
+    <h2 class="h2">从一句世界观，到现场的最后一道做旧。</h2>
+    <p class="lead">策划、舞美、数字视觉、光影综控、互动科技与线上运营工具，都在同一个团队里完成。</p>
+    <div class="mods">
+      <div class="mod"><em>01</em><h3>全案策划与导演</h3>
+        <div class="flow"><span>概念孵化</span><i>→</i><span>剧本与分镜</span><i>→</i><span>演艺编排</span><i>→</i><span>导演控场</span></div>
+        <p>世界观架构与核心冲突设定，交互节点与空间动线图，影视级动作指导，双轨制排练与情绪曲线调优。</p></div>
+      <div class="mod"><em>02</em><h3>舞美与空间设计</h3>
+        <div class="flow"><span>概念设计</span><i>→</i><span>模型推敲</span><i>→</i><span>施工深化</span><i>→</i><span>现场与做旧</span></div>
+        <p>高精概念原画，3D 白模验证动线与视线遮挡，CAD 节点图与工厂预制，模块化现场拼装缩短工期。</p></div>
+      <div class="mod"><em>03</em><h3>数字视觉与多媒体</h3>
+        <div class="flow"><span>前期</span><i>→</i><span>中期</span><i>→</i><span>后期</span><i>→</i><span>现场融合</span></div>
+        <p>全流程工业化 CG 生产管线：视觉脚本、动画与特效解算、合成调色，现场完成模型网格矫正与 3D Mapping 虚实融合。</p></div>
+      <div class="mod"><em>04</em><h3>情绪化光影与综控</h3>
+        <div class="flow"><span>音频</span><i>+</i><span>烟火</span><i>+</i><span>灯光</span><i>+</i><span>投影</span></div>
+        <p>光随剧变，把“亮化”升级为“叙事”。DMX512 精确控制，高算力总控系统加 Time Code 触发，声光电火毫秒级同步。</p></div>
+      <div class="mod"><em>05</em><h3>互动科技与系统开发</h3>
+        <div class="flow"><span>硬件</span><i>×</i><span>软件</span><i>→</i><span>系统集成</span></div>
+        <p>PCB 电路设计、背心与手环的工业开模、嵌入式开发；游戏逻辑编写、云端与本地服务器、可视化中控界面。</p></div>
+      <div class="mod"><em>06</em><h3>剧场互动小程序</h3>
+        <div class="flow"><span>场次预约</span><span>演员人气榜</span><span>玩家人气榜</span><span>周边商城</span></div>
+        <p>按日期查场次、按角色筛选；玩家为喜欢的演员投票，榜单前列享有选场权益，带动复玩与周边消费。</p></div>
+    </div>
+    <div class="proc">
+      <figure><img src="img/process.jpg" alt="同一条古风街道的白模、建模、效果图与实景图对照"><figcaption>同一条街的四个阶段：白模、建模、效果图、实景</figcaption></figure>
+      <figure><img src="img/baoyu.jpg" alt="环境式戏剧《暴雨将至》演出实景，雨幕下的舞台"><figcaption>特效视觉参考项目：环境式戏剧《暴雨将至》演出实景</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.works{background:var(--stage)}
+.cat{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.cat b{font-family:var(--latin);font-weight:500;font-size:44px;color:var(--gold);line-height:1}
+.cat h3{font-size:clamp(22px,2.6vw,30px)}.cat span{font-family:var(--latin);letter-spacing:.2em;font-size:14px;color:#B79C97;text-transform:uppercase}
+.bill{display:grid;grid-template-columns:1.15fr .85fr;gap:0;margin-top:26px;background:var(--ink);border:1px solid var(--line)}
+.bill.flip{grid-template-columns:.85fr 1.15fr}.bill.flip .ph{order:2}
+.bill .ph{position:relative;overflow:hidden;min-height:320px}
+.bill .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.bill:hover .ph img{transform:scale(1.04)}
+.bill .tx{padding:34px 36px}
+.bill .loc{font-size:14px;color:var(--gold);letter-spacing:.12em}
+.bill h4{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.8vw,34px);margin:6px 0 10px;line-height:1.25}
+.bill p{font-size:15.5px;color:#D8C3BE}
+.bill dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.bill dt{font-size:13px;color:#B79C97}.bill dd{margin:0;font-family:var(--latin);font-size:24px;color:var(--ivory);line-height:1.2;font-variant-numeric:tabular-nums}
+.thumbs{display:flex;gap:8px;margin-top:20px}.thumbs img{width:50%;aspect-ratio:16/10;object-fit:cover}
+.roll{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.roll li{padding:16px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.roll li b{display:block;font-family:var(--display);font-size:17px}.roll li span{color:#B79C97;font-size:13.5px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.tiles figure{margin:0;position:relative;overflow:hidden}
+.tiles img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .7s}.tiles figure:hover img{transform:scale(1.06)}
+.tiles figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 10px;background:linear-gradient(0deg,rgba(18,10,10,.95),transparent);font-size:14.5px;line-height:1.45}
+.tiles figcaption small{display:block;color:var(--gold);font-size:12.5px}
+@media(max-width:900px){.bill,.bill.flip{grid-template-columns:1fr}.bill.flip .ph{order:0}.roll{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.bill dl{grid-template-columns:1fr 1fr}.roll{grid-template-columns:1fr}.bill .tx{padding:26px 22px}}
+</style>
+<section class="works" id="works">
+  <div class="wrap">
+    <p class="eyebrow">Selected Works</p>
+    <h2 class="h2">案例板块</h2>
+    <p class="lead">五类项目，从整座街区到一间片场。每个项目给出场地、演员、容量、时长这些可以直接对照的参数。</p>
+
+    <style>.reel{margin-top:44px;border:1px solid var(--line)}.reel video{width:100%;aspect-ratio:16/9;display:block;background:#000}.reel p{padding:12px 18px;font-size:14.5px;color:#D8C3BE}</style>
+    <div class="reel"><video controls playsinline preload="metadata" poster="img/reel_poster.jpg" src="media/showreel.mp4"></video><p>演出现场：古风街巷、武戏、舞狮与观众互动（60 秒）</p></div>
+
+    <div class="cat"><b>01</b><h3>文商旅沉浸式互动街区</h3><span>Culture · Retail · Tourism Districts</span></div>
+    <article class="bill">
+      <div class="ph"><img src="img/qilu.jpg" alt="《风起临淄·齐鲁春城》概念图：暮色下的齐国都城城门"></div>
+      <div class="tx">
+        <p class="loc">济南 · 章丘埠村 4A 级景区综合提升项目</p>
+        <h4>风起临淄 · 齐鲁春城</h4>
+        <p>大型沉浸式互动剧场体验馆。玩家扮演初出茅庐的士子，自市井、书院、军营一路上到宫殿，四层楼对应四段身份的进阶，最终在“齐王盛宴”里走向多重结局。</p>
+        <dl><div><dt>总面积</dt><dd>6500㎡</dd></div><div><dt>单层容量</dt><dd>200 人</dd></div><div><dt>全天峰值</dt><dd>3200 人</dd></div><div><dt>体验时长</dt><dd>120 分钟</dd></div><div><dt>楼层</dt><dd>4 层</dd></div><div><dt>核心剧目</dt><dd>4 部</dd></div></dl>
+        <p class="note">F1 管子审案 · F2 稷下争鸣 · F3 守城之战 · F4 齐王盛宴</p>
+      </div>
+    </article>
+    <article class="bill flip">
+      <div class="ph"><img src="img/yunding.jpg" alt="《云顶剑宫》概念图：金色光柱中的巨剑与仙境宫殿"></div>
+      <div class="tx">
+        <p class="loc">东方仙侠主题 · 文旅目的地方案</p>
+        <h4>云顶剑宫</h4>
+        <p>沉浸式东方仙侠文旅圣地，打造流光溢彩的“金碧仙境”与史诗级修仙世界。方案含水晶浮岛中庭、古剑集市、灵树珍宝阁三处核心场景，各自完成效果图、3D 白模、材质尺寸规范与多角度视图。</p>
+        <div class="thumbs"><img src="img/yunding2.jpg" alt="古剑集市场景效果图"><img src="img/qilu2.jpg" alt="齐鲁春城四层剖面图：市井、书院、军营、宫殿"></div>
+      </div>
+    </article>
+
+    <div class="cat"><b>02</b><h3>大型沉浸式演艺剧场</h3><span>Large-scale Immersive Performance</span></div>
+    <article class="bill">
+      <div class="ph"><img src="img/qitang.jpg" alt="启唐城夜景：水岸边的唐风建筑与拱桥"></div>
+      <div class="tx">
+        <p class="loc">江苏 · 南通启东</p>
+        <h4>启唐城沉浸乐园</h4>
+        <p>二万平方米的唐风沉浸乐园，百名演员同场，单场可容纳千名玩家。</p>
+        <dl><div><dt>场地规模</dt><dd>20000㎡</dd></div><div><dt>演员</dt><dd>100 人</dd></div><div><dt>可容纳</dt><dd>1000 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>营业时间</dt><dd>9:30–21:00</dd></div><div><dt>票价</dt><dd>120 / 468</dd></div></dl>
+        <p class="note">票价为门票 120 元、沉浸票 468 元。</p>
+      </div>
+    </article>
+    <article class="bill flip">
+      <div class="ph"><img src="img/luo.jpg" alt="《遇见罗贯中》海报"></div>
+      <div class="tx">
+        <p class="loc">山东 · 泰安东平县罗贯中园</p>
+        <h4>遇见罗贯中</h4>
+        <p>三层递进演绎的沉浸互动剧场，白天亲子研学，入夜灯光秀与实景演出接续。</p>
+        <dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>50 人</dd></div><div><dt>可容纳</dt><dd>200 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>客单价</dt><dd>198 元</dd></div></dl>
+      </div>
+    </article>
+    <div class="reel" style="margin:0 0 44px"><video controls playsinline preload="metadata" poster="img/luo_poster.jpg" src="media/luoguanzhong.mp4"></video><p>《遇见罗贯中》宣传片</p></div>
+    <article class="bill">
+      <div class="ph"><img src="img/lixia.jpg" alt="《立夏》海报"></div>
+      <div class="tx">
+        <p class="loc">安徽 · 金寨</p>
+        <h4>立夏</h4>
+        <p>爱国主义主题沉浸剧。原址实景、身临其境，2023 年 9 月 30 日首演。</p>
+        <dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>40 人</dd></div><div><dt>可容纳</dt><dd>150 人</dd></div><div><dt>单场时长</dt><dd>90 分钟</dd></div><div><dt>营业时间</dt><dd>9:30–21:00</dd></div><div><dt>票价</dt><dd>120 / 468</dd></div></dl>
+      </div>
+    </article>
+    <ul class="roll">
+      <li><b>《青天鉴》《极乐黄泉》</b><span>四川崇州街子古镇 · 全域沉浸文旅景区</span></li>
+      <li><b>《雨林部落呀诺达探秘》</b><span>海南呀诺达雨林 · 全域沉浸文旅景区</span></li>
+      <li><b>长安十二时辰主题街区</b><span>陕西西安 · 全域沉浸文旅景区</span></li>
+      <li><b>《民国欢乐小镇》</b><span>贵州 · 景区沉浸剧场</span></li>
+      <li><b>《青天鉴之太平长安》</b><span>中山影视城 · 景区沉浸剧场</span></li>
+      <li><b>《卧龙秘宝》</b><span>四川邛崃平乐古镇 · 大沉浸剧场</span></li>
+      <li><b>《狐妖小红娘》主题景区</b><span>浙江杭州 · 景区沉浸剧场</span></li>
+      <li><b>《天涯明月刀》主题街区</b><span>福建龙岩 · 景区沉浸剧场</span></li>
+      <li><b>《印象·刘三姐》</b><span>桂林阳朔 · 全域沉浸文旅景区</span></li>
+      <li><b>《长安十二诀》</b><span>象山影视城唐城 · 大沉浸剧场</span></li>
+      <li><b>《锦门民国小镇》</b><span>成都 · 大沉浸剧场</span></li>
+      <li><b>《拈花一笑》实景演艺</b><span>无锡拈花湾 · 大沉浸剧场</span></li>
+    </ul>
+
+    <div class="reel" style="margin:44px 0 0"><video controls playsinline preload="metadata" poster="img/env_poster.jpg" src="media/env_drama.mp4"></video><p>环境式戏剧 · 演出现场</p></div>
+
+    <div class="cat"><b>03</b><h3>沉浸式恋爱陪伴剧场</h3><span>Immersive Romance Theatre</span></div>
+    <article class="bill">
+      <div class="ph"><img src="img/menghui.jpg" alt="《梦回大唐》海报"></div>
+      <div class="tx">
+        <p class="loc">上海 · 虹桥</p>
+        <h4>梦回大唐</h4>
+        <p>6000 平方米古风沉浸式演绎，再造一条长安的街。</p>
+        <dl><div><dt>场地规模</dt><dd>6000㎡</dd></div><div><dt>演员</dt><dd>50 人</dd></div><div><dt>可容纳</dt><dd>200 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>每日场次</dt><dd>4 场</dd></div><div><dt>票价</dt><dd>498 元</dd></div></dl>
+      </div>
+    </article>
+    <div class="reel" style="margin:0 0 16px"><video controls playsinline preload="metadata" poster="img/menghui_promo_poster.jpg" src="media/menghui_promo.mp4"></video><p>《梦回大唐》宣传片（约 1 分钟）</p></div>
+    <div class="reel" style="margin:0 0 16px"><video controls playsinline preload="metadata" poster="img/menghui_film_poster.jpg" src="media/menghui_film.mp4"></video><p>《梦回大唐》纪录短片：主创访谈、演出现场与玩家评价（约 3 分钟）</p></div>
+    <style>.clips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 44px}.clips.three{grid-template-columns:repeat(3,1fr)}.clips .reel{margin:0}@media(max-width:860px){.clips,.clips.three{grid-template-columns:1fr}}</style>
+    <div class="clips">
+      <div class="reel"><video controls playsinline preload="metadata" poster="img/stage_a_poster.jpg" src="media/stage_a.mp4"></video><p>《梦回大唐》演出现场 · 观众席视角</p></div>
+      <div class="reel"><video controls playsinline preload="metadata" poster="img/stage_b_poster.jpg" src="media/stage_b.mp4"></video><p>《梦回大唐》演出现场 · 演员独角戏</p></div>
+    </div>
+    <article class="bill flip">
+      <div class="ph"><img src="img/jianli.jpg" alt="《长夜无昼3·渐黎》海报"></div>
+      <div class="tx">
+        <p class="loc">沉浸剧场</p>
+        <h4>长夜无昼 3 · 渐黎</h4>
+        <p>小规模、高陪伴的沉浸剧场。25 位演员对 20 位玩家，一场演满三小时。</p>
+        <dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>25 人</dd></div><div><dt>可容纳</dt><dd>20 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>每日场次</dt><dd>4 场</dd></div><div><dt>票价</dt><dd>798 元</dd></div></dl>
+      </div>
+    </article>
+
+    <div class="cat"><b>04</b><h3>VR 剧本杀</h3><span>VR Murder Mystery</span></div>
+    <div class="clips">
+      <div class="reel"><video controls playsinline preload="metadata" poster="img/vr_a_poster.jpg" src="media/vr_a.mp4"></video><p>VR 剧本杀 · 媒体报道</p></div>
+      <div class="reel"><video controls playsinline preload="metadata" poster="img/vr_b_poster.jpg" src="media/vr_b.mp4"></video><p>VR 剧本杀 · 门店探访</p></div>
+    </div>
+
+    <div class="cat"><b>05</b><h3>综艺与节目制作</h3><span>Variety Show &amp; Program Production</span></div>
+    <style>.txcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.txcards div{border:1px solid var(--line);padding:22px 22px 24px}.txcards small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em;margin-bottom:8px}.txcards b{display:block;font-size:19px;margin-bottom:6px}.txcards p{font-size:14.5px;color:#D8C3BE;margin:0}@media(max-width:860px){.txcards{grid-template-columns:1fr}}</style>
+    <div class="txcards">
+      <div><small>芒果 TV</small><b>《密室大逃脱》</b><p>芒果博物馆线下游戏策划，《青春芒果节》合作项目</p></div>
+      <div><small>节目策划与设备开发</small><b>《勇敢的世界》</b><p>策划及设备开发支持</p></div>
+      <div><small>爱奇艺</small><b>《漂亮的战斗》</b><p>策划与装备设计支持</p></div>
+    </div>
+
+    <div class="reel" style="margin:16px 0 0"><video controls playsinline preload="metadata" poster="img/escape_poster.jpg" src="media/escape.mp4"></video><p>大型通过式密室大逃脱 · 百人同场，APP 线上线下互动</p></div>
+
+    <div class="cat"><b>06</b><h3>影视级场景搭建与美术制作</h3><span>Film &amp; TV Set Construction</span></div>
+    <div class="tiles">
+      <figure><img src="img/tegong.jpg" alt="科幻电影《代号特工》场景"><figcaption><small>北京 · 5000㎡</small>科幻电影《代号特工》</figcaption></figure>
+      <figure><img src="img/lianli.jpg" alt="纪录片《廉吏》场景"><figcaption><small>横店 · 6000㎡</small>央视大型纪录片《廉吏》</figcaption></figure>
+      <figure><img src="img/xingluo.jpg" alt="电视剧《星落凝成糖》场景"><figcaption><small>横店 · 3000㎡</small>电视剧《星落凝成糖》</figcaption></figure>
+      <figure><img src="img/shanhe.jpg" alt="电视剧《山河表里》场景施工"><figcaption><small>横店 · 5000㎡</small>电视剧《山河表里》</figcaption></figure>
+      <figure><img src="img/maliang.jpg" alt="电影《神笔马良》片场"><figcaption><small>象山 · 1000㎡</small>电影《神笔马良》片场</figcaption></figure>
+      <figure><img src="img/punk.jpg" alt="科幻朋克场景舱室"><figcaption><small>北京 · 300㎡</small>科幻朋克场景搭建</figcaption></figure>
+      <figure><img src="img/fengqi.jpg" alt="《梦回大唐风起》街景"><figcaption><small>上海 · 2500㎡</small>《梦回大唐风起》</figcaption></figure>
+      <figure><img src="img/nizhong.jpg" alt="短剧《你眼中的世界》霓虹街景"><figcaption><small>北京 · 700㎡</small>短剧《你眼中的世界》</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.market .g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ranks{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid #E2D4C6}
+.ranks li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #E2D4C6}
+.ranks b{font-family:var(--display);color:var(--red)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.trio b{display:block;font-family:var(--latin);font-weight:500;font-size:clamp(34px,4vw,52px);color:var(--red);line-height:1.1}
+.trio span{font-size:14px;color:var(--muted)}
+.plat{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.plat span{padding:5px 14px;border:1px solid #D9C6B6;font-size:14.5px}
+@media(max-width:860px){.market .g{grid-template-columns:1fr}}
+</style>
+<section class="market paper" id="market">
+  <div class="wrap">
+    <p class="eyebrow">Project Performance &amp; Marketing</p>
+    <h2 class="h2">项目业绩与市场营销</h2>
+    <div class="g">
+      <div>
+        <p class="lead">《梦回大唐》上线后的平台表现：</p>
+        <ul class="ranks">
+          <li><span>大众点评</span><b>热门榜第一</b></li>
+          <li><span>抖音</span><b>单日销售第一</b></li>
+          <li><span>猫眼</span><b>沉浸体验榜第一</b></li>
+          <li><span>携程</span><b>口碑榜第三</b></li>
+          <li><span>大麦</span><b>长期开屏页</b></li>
+        </ul>
+      </div>
+      <div>
+        <p class="lead">推广渠道覆盖快速消费、OTA 与垂直三类平台：</p>
+        <div class="trio" style="margin-top:28px">
+          <div><b>140+</b><span>平台同步线上推广</span></div>
+          <div><b>52 万</b><span>大众点评首页推广点击</span></div>
+          <div><b>18 城</b><span>推广位居城市首位</span></div>
+        </div>
+        <div class="plat"><span>大众点评</span><span>美团</span><span>淘宝</span><span>口碑</span><span>途牛</span><span>去哪儿</span><span>携程</span><span>马蜂窝</span><span>驴妈妈</span><span>同程</span><span>大麦</span><span>猫眼</span><span>周末去哪</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.team .lead-p{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:44px;padding:32px;border:1px solid var(--line);background:var(--stage)}
+.team .lead-p h3{font-size:30px}.team .lead-p .r{color:var(--gold);font-size:15px;margin:4px 0 10px}
+.team .lead-p p{color:#D8C3BE;font-size:15.5px;max-width:44em}
+.team .big{display:flex;gap:36px}.team .big b{display:block;font-family:var(--latin);font-weight:500;font-size:54px;color:var(--gold);line-height:1}
+.team .big span{font-size:13.5px;color:#B79C97}
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:28px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.crew div{padding:22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.crew b{font-family:var(--display);font-size:20px}.crew em{font-style:normal;color:var(--gold);font-size:14px;margin-left:10px}
+.crew p{font-size:14.5px;color:#C9B2AD;margin-top:6px;line-height:1.65}
+@media(max-width:900px){.crew{grid-template-columns:1fr 1fr}.team .lead-p{grid-template-columns:1fr}}@media(max-width:560px){.crew{grid-template-columns:1fr}}
+</style>
+<section class="team" id="team">
+  <div class="wrap">
+    <p class="eyebrow">Team Profile</p>
+    <h2 class="h2">团队履历</h2>
+    <div class="lead-p">
+      <div>
+        <h3>迟宏鹏</h3>
+        <p class="r">沉浸式游戏总设计师 · 沉浸式剧场总出品人、总制作人</p>
+        <p>沉浸式文旅与沉浸式商业专家，全国最早的密室逃脱品牌创始人之一。沉浸式剧场出品《梦回大唐》《立夏》《遇见罗贯中》，创立品牌包括集合石 · 超级派对。</p>
+      </div>
+      <div class="big"><div><b>15</b><span>年沉浸式游戏设计经验</span></div><div><b>300</b><span>余家操盘品牌加盟授权店</span></div></div>
+    </div>
+    <div class="crew">
+      <div><b>孙浩</b><em>导演</em><p>北京电影学院导演系毕业，2005 年韩国青年电影节银奖。</p></div>
+      <div><b>陈磊</b><em>导演</em><p>2008 年北京奥运会开幕式“卷轴”环节艺术主创、执行导演。</p></div>
+      <div><b>洪少卿</b><em>导演 · 国家二级演员</em><p>中国福利会儿童艺术剧院导演，上海戏剧学院导演专业毕业。</p></div>
+      <div><b>刘江涛</b><em>美术总监</em><p>电影《流浪地球 3》美术总监，作品另有《玛纳斯人》《又见牡丹亭》《小爸爸》。</p></div>
+      <div><b>郝雨</b><em>实景娱乐创意与技术</em><p>500+ 落地密室主题，2000+ 原创密室关卡，30+ 直营标杆店；芒果 TV《密室大逃脱》第 2–3 季特效及创意总监。</p></div>
+      <div><b>孙宏磊</b><em>展陈设计与舞美</em><p>中国国家博物馆“复兴之路”展总设计师；环境式戏剧《暴雨将至》等剧场空间美术总监。</p></div>
+      <div><b>崔磊</b><em>编剧 · 词作者</em><p>中国国家话剧院创作部编剧，2016 年第十五届文华表演奖评委。</p></div>
+      <div><b>曹福利</b><em>武术指导 · 动作导演</em><p>出身嵩山少林武僧团与上海特技队，参与多部影视作品的武术指导。</p></div>
+      <div><b>胡亦文</b><em>灯光舞美 · 视效总监</em><p>上海戏剧学院舞台美术系毕业，2010 年上海世博会德国馆舞美总监。</p></div>
+      <div><b>王蔚岭</b><em>服化道设计与制作</em><p>上海戏剧学院舞台美术系毕业，《Sleep No More》服化道艺术总监。</p></div>
+      <div><b>李星葆</b><em>导演</em><p>沉浸式剧场《归墟》《六相》导演。</p></div>
+      <div><b>包栩</b><em>编剧</em><p>《全职高手》《武动乾坤》署名编剧。</p></div>
+      <div><b>曹亮亮</b><em>策划总监</em><p>成都沉浸式剧场《永夜之地》创始人、主创。</p></div>
+      <div><b>郭彦楠</b><em>宣发总监</em><p>10 年整合营销经验，曾任阿迪达斯市场总监。</p></div>
+      <div><b>徐晔</b><em>编剧 · 执行导演</em><p>ChinaJoy 歌谣祭官方演唱会执行导演、视频总监。</p></div>
+    </div>
+    <p class="note">供应商体系具备营业执照、工程设计资质证书、建筑业企业资质证书与安全生产许可证。</p>
+  </div>
+</section>
+
+<style>
+.contact{background:linear-gradient(170deg,var(--velvet),#3C0710);text-align:center}
+.contact h2{font-size:clamp(30px,4.4vw,56px);font-weight:900;letter-spacing:.06em}
+.contact code{display:block;font-family:var(--latin);font-size:clamp(28px,3.8vw,46px);color:var(--gold);margin:28px 0 18px}
+.contact .lead{margin-left:auto;margin-right:auto;color:#F0D5D0}
+.sib{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:44px;font-size:15px}
+.sib a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}.sib a:hover{color:var(--gold)}
+footer{background:#0B0606;color:#9F8782;font-size:14px;padding:28px 0;text-align:center;letter-spacing:.04em}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>把您的场地，变成一出戏。</h2>
+    <p class="lead">景区提升、商业体沉浸剧场、主题街区、节目与影视置景，都可以从一次场地沟通开始。</p>
+    <code id="mail">hi@jiheshi.com</code>
+    <button class="btn" id="copy" type="button">复制邮箱</button>
+    <p class="note" style="color:#E3BDB7;font-size:16px">电话：138 1684 5125</p>
+    <div class="sib">
+      <a href="https://claude.ai/artifact/TcHVhuehk3JRpa7vD1PRbR" target="_blank" rel="noopener">集合石集团</a>
+      <a href="https://daily.superboxlink.com/" target="_blank" rel="noopener">集合石乐园 · 超级派对</a>
+      <a href="https://index.superboxlink.com/" target="_blank" rel="noopener">AI 科技 · AI 指挥官</a>
+      <a href="https://www.superboxlink.com/" target="_blank" rel="noopener">创意装置 · 月亮马戏团</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 集合石沉浸科技创意制作公司　[ICP 备案号待填写]</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var b=this,t=document.getElementById('mail').textContent;
+  try{navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制邮箱'},1600)},function(){b.textContent='请手动复制'})}catch(e){b.textContent='请手动复制'}
+});
+</script>
+</body>
+</html>
