@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>集合石沉浸科技官网</title>
-<!-- 分享卡片（微信/QQ/微博等抓取用）：图片必须是 https 绝对地址；改了之后微信会缓存旧卡片，测试时在链接后加 ?v=2 之类的参数 -->
+<!-- 分享卡片：og 标签给 QQ、微博、飞书等平台抓取链接预览用（微信不读，微信里的卡片由页尾脚本定制）；图片必须是 https 绝对地址 -->
 <meta name="description" content="集合石沉浸科技：沉浸式剧场全案策划与制作。景区提升、商业体沉浸剧场、主题街区、节目与影视置景，提供从策划到落地的全流程解决方案。">
 <link rel="canonical" href="https://wenlv.superboxlink.com/">
 <meta property="og:type" content="website">
@@ -34,6 +34,8 @@ img{max-width:100%;display:block}a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}p{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 section{padding:88px 0}
+@media(max-width:640px){section{padding:64px 0}}
+@media(max-width:520px){.wrap{padding:0 22px}}
 .eyebrow{font-family:var(--latin);letter-spacing:.28em;font-size:15px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .h2{font-size:clamp(28px,3.6vw,46px)}.lead{font-size:18px;color:#D8C3BE;max-width:42em;margin-top:18px}
 .paper{background:var(--ivory);color:var(--text)}.paper .eyebrow{color:var(--red)}.paper .lead{color:var(--muted)}
@@ -49,18 +51,41 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <style>
 .nav{position:sticky;top:0;z-index:30;background:rgba(18,10,10,.94);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.brand{text-decoration:none;display:flex;align-items:baseline;gap:12px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:12px;flex-shrink:0;white-space:nowrap}
 .brand b{font-family:var(--display);font-weight:900;font-size:21px;letter-spacing:.1em}
 .brand span{font-family:var(--latin);font-size:13px;letter-spacing:.28em;color:var(--gold)}
 .nav nav{display:flex;gap:24px;margin-left:auto;overflow-x:auto;white-space:nowrap;font-size:15px}
 .nav nav a{text-decoration:none;opacity:.8;padding:6px 0;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
 .nav nav a:hover{opacity:1;border-color:var(--gold)}
-@media(max-width:700px){.brand span{display:none}.nav nav{gap:16px}}
+.menu-btn{display:none;width:44px;height:44px;margin:0 -10px 0 auto;padding:0;border:0;background:none;color:var(--ivory);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:22px;height:2px;background:currentColor}
+.menu-btn i{position:relative;transition:background .2s}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;transition:transform .3s}
+.menu-btn i::before{top:-7px}.menu-btn i::after{top:7px}
+.nav.open .menu-btn i{background:transparent}
+.nav.open .menu-btn i::before{transform:translateY(7px) rotate(45deg)}
+.nav.open .menu-btn i::after{transform:translateY(-7px) rotate(-45deg)}
+html{scroll-padding-top:68px}
+@media(max-width:860px){
+  html{scroll-padding-top:60px}
+  .nav .wrap{height:60px}
+  .menu-btn{display:inline-flex}
+  /* 手机端（与集团站一致）：右侧收成菜单图标，点开后从导航下方展开，下方半透明遮罩点击即关闭 */
+  .nav nav{position:fixed;top:61px;left:0;right:0;bottom:0;margin:0;flex-direction:column;gap:0;overflow-y:auto;overscroll-behavior:contain;background:rgba(8,4,4,.6);font-size:17px;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s linear .3s}
+  .nav.open nav{visibility:visible;opacity:1;transition:opacity .3s}
+  .nav nav a{flex-shrink:0;display:flex;justify-content:space-between;align-items:baseline;padding:16px 28px;opacity:1;color:rgba(245,238,228,.88);background:var(--stage);border-bottom:1px solid var(--line);transform:translateY(-12px);transition:transform .35s cubic-bezier(.2,.7,.2,1),color .2s}
+  .nav.open nav a{transform:none}
+  .nav nav a::after{content:attr(data-en);font-family:var(--latin);font-size:13px;letter-spacing:.28em;color:var(--gold);opacity:.75}
+  .nav nav a:hover{color:var(--gold);border-bottom-color:var(--line)}
+  html.menu-open{overflow:hidden}
+}
+@media(max-width:640px){.brand span{display:none}.brand b{font-size:20px}}
 </style>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><b>集合石沉浸科技</b><span>JIHESHI IMMERSIVE</span></a>
-    <nav aria-label="主导航"><a href="#company">公司</a><a href="#craft">能力</a><a href="#works">案例</a><a href="#market">市场</a><a href="#team">团队</a><a href="#contact">合作</a></nav>
+    <button class="menu-btn" type="button" aria-controls="mainnav" aria-expanded="false" aria-label="打开菜单"><i></i></button>
+    <nav id="mainnav" aria-label="主导航"><a href="#company" data-en="COMPANY">公司</a><a href="#craft" data-en="CAPABILITY">能力</a><a href="#works" data-en="WORKS">案例</a><a href="#market" data-en="MARKET">市场</a><a href="#team" data-en="TEAM">团队</a><a href="#contact" data-en="CONTACT">合作</a></nav>
   </div>
 </header>
 
@@ -76,7 +101,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .hero .say{font-family:var(--display);font-weight:500;font-size:clamp(20px,2.4vw,30px);letter-spacing:.24em}
 .hero .pos{max-width:28em;margin-top:18px;color:#D8C3BE}
 .hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-@media(max-width:760px){.hero .bg{width:100%}.hero .veil{background:rgba(18,10,10,.78)}}
+@media(max-width:760px){.hero .bg{width:100%}.hero .veil{background:rgba(18,10,10,.78)}.hero .wrap{padding-top:80px;padding-bottom:80px}}
 </style>
 <section class="hero" id="top">
   <video class="bg" autoplay muted loop playsinline poster="img/hero.jpg" src="media/hero.mp4" aria-label="沉浸式剧场演出现场：古风街巷、武戏与舞狮"></video>
@@ -97,7 +122,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .stats li{padding:36px 24px;border-left:1px solid var(--line);text-align:center}.stats li:first-child{border-left:0}
 .stats b{display:block;font-family:var(--latin);font-weight:500;font-size:clamp(34px,4.4vw,56px);color:var(--gold);line-height:1.1}
 .stats span{font-size:14px;color:#D8C3BE;letter-spacing:.08em}
-@media(max-width:640px){.stats ul{grid-template-columns:repeat(2,1fr)}.stats li:nth-child(3){border-left:0}.stats li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:640px){.stats ul{grid-template-columns:repeat(2,1fr)}.stats li:nth-child(3){border-left:0}.stats li:nth-child(n+3){border-top:1px solid var(--line)}.stats li{padding:26px 12px}.stats span{display:block;margin-top:6px;line-height:1.5}}
 </style>
 <section class="stats" aria-label="关键数字">
   <div class="wrap"><ul>
@@ -146,12 +171,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .mod h3{font-size:23px;margin:6px 0 14px}
 .flow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:15px}
 .flow span{padding:5px 14px;border:1px solid rgba(245,238,228,.3)}.flow i{color:var(--gold);font-style:normal}
+.flow b{display:inline-flex;align-items:center;gap:8px;font-weight:inherit} /* 箭头和后一步绑成一组，换行时箭头落在行首而不是挂在行尾 */
 .mod p{font-size:15px;color:#C9B2AD;margin-top:12px}
 .proc{margin-top:56px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
 .proc figure{margin:0;position:relative;overflow:hidden;background:var(--paper)}
 .proc img{width:100%;height:100%;object-fit:cover}
 .proc figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 12px;background:linear-gradient(0deg,rgba(18,10,10,.92),transparent);font-size:15px}
-@media(max-width:860px){.craft .mods,.proc{grid-template-columns:1fr}}
+@media(max-width:860px){.craft .mods,.proc{grid-template-columns:1fr}
+  /* 单列时说明放到图下方，不再压住图（四阶段对照图在手机上很矮，原来的渐变说明会盖住下面两格） */
+  .proc figure{background:none}.proc img{height:auto}.proc figcaption{position:static;padding:10px 2px 0;background:none;color:#C9B2AD;font-size:14px;line-height:1.6}}
+@media(max-width:520px){.mod{padding:28px 22px}}
 </style>
 <section class="craft" id="craft">
   <div class="wrap">
@@ -160,19 +189,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <p class="lead">策划、舞美、数字视觉、光影综控、互动科技与线上运营工具，都在同一个团队里完成。</p>
     <div class="mods">
       <div class="mod"><em>01</em><h3>全案策划与导演</h3>
-        <div class="flow"><span>概念孵化</span><i>→</i><span>剧本与分镜</span><i>→</i><span>演艺编排</span><i>→</i><span>导演控场</span></div>
+        <div class="flow"><span>概念孵化</span><b><i>→</i><span>剧本与分镜</span></b><b><i>→</i><span>演艺编排</span></b><b><i>→</i><span>导演控场</span></b></div>
         <p>世界观架构与核心冲突设定，交互节点与空间动线图，影视级动作指导，双轨制排练与情绪曲线调优。</p></div>
       <div class="mod"><em>02</em><h3>舞美与空间设计</h3>
-        <div class="flow"><span>概念设计</span><i>→</i><span>模型推敲</span><i>→</i><span>施工深化</span><i>→</i><span>现场与做旧</span></div>
+        <div class="flow"><span>概念设计</span><b><i>→</i><span>模型推敲</span></b><b><i>→</i><span>施工深化</span></b><b><i>→</i><span>现场与做旧</span></b></div>
         <p>高精概念原画，3D 白模验证动线与视线遮挡，CAD 节点图与工厂预制，模块化现场拼装缩短工期。</p></div>
       <div class="mod"><em>03</em><h3>数字视觉与多媒体</h3>
-        <div class="flow"><span>前期</span><i>→</i><span>中期</span><i>→</i><span>后期</span><i>→</i><span>现场融合</span></div>
+        <div class="flow"><span>前期</span><b><i>→</i><span>中期</span></b><b><i>→</i><span>后期</span></b><b><i>→</i><span>现场融合</span></b></div>
         <p>全流程工业化 CG 生产管线：视觉脚本、动画与特效解算、合成调色，现场完成模型网格矫正与 3D Mapping 虚实融合。</p></div>
       <div class="mod"><em>04</em><h3>情绪化光影与综控</h3>
-        <div class="flow"><span>音频</span><i>+</i><span>烟火</span><i>+</i><span>灯光</span><i>+</i><span>投影</span></div>
+        <div class="flow"><span>音频</span><b><i>+</i><span>烟火</span></b><b><i>+</i><span>灯光</span></b><b><i>+</i><span>投影</span></b></div>
         <p>光随剧变，把“亮化”升级为“叙事”。DMX512 精确控制，高算力总控系统加 Time Code 触发，声光电火毫秒级同步。</p></div>
       <div class="mod"><em>05</em><h3>互动科技与系统开发</h3>
-        <div class="flow"><span>硬件</span><i>×</i><span>软件</span><i>→</i><span>系统集成</span></div>
+        <div class="flow"><span>硬件</span><b><i>×</i><span>软件</span></b><b><i>→</i><span>系统集成</span></b></div>
         <p>PCB 电路设计、背心与手环的工业开模、嵌入式开发；游戏逻辑编写、云端与本地服务器、可视化中控界面。</p></div>
       <div class="mod"><em>06</em><h3>剧场互动小程序</h3>
         <div class="flow"><span>场次预约</span><span>演员人气榜</span><span>玩家人气榜</span><span>周边商城</span></div>
@@ -210,8 +239,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .tiles img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .7s}.tiles figure:hover img{transform:scale(1.06)}
 .tiles figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 10px;background:linear-gradient(0deg,rgba(18,10,10,.95),transparent);font-size:14.5px;line-height:1.45}
 .tiles figcaption small{display:block;color:var(--gold);font-size:12.5px}
-@media(max-width:900px){.bill,.bill.flip{grid-template-columns:1fr}.bill.flip .ph{order:0}.roll{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.bill dl{grid-template-columns:1fr 1fr}.roll{grid-template-columns:1fr}.bill .tx{padding:26px 22px}}
+@media(max-width:900px){.bill,.bill.flip{grid-template-columns:1fr}.bill.flip .ph{order:0}.roll{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}
+  /* 海报都是横图：单列时按 16:9 显示，原来 320px 的最小高度会把两侧裁掉（《立夏》标题被切） */
+  .bill .ph{min-height:0;aspect-ratio:16/9}}
+@media(max-width:520px){.bill dl{grid-template-columns:1fr 1fr}.roll{grid-template-columns:1fr}.bill .tx{padding:26px 22px}.cat{margin-top:56px}
+  /* 置景小图两列时太窄，说明改放图下，不再盖住画面 */
+  .tiles{gap:16px 10px}.tiles figcaption{position:static;padding:8px 0 0;background:none;font-size:13.5px}.tiles figcaption small{font-size:12px}}
 </style>
 <section class="works" id="works">
   <div class="wrap">
@@ -357,6 +390,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .trio span{font-size:14px;color:var(--muted)}
 .plat{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.plat span{padding:5px 14px;border:1px solid #D9C6B6;font-size:14.5px}
 @media(max-width:860px){.market .g{grid-template-columns:1fr}}
+@media(max-width:520px){.trio{gap:12px}.trio span{display:block;margin-top:6px;font-size:13px;line-height:1.5}}
 </style>
 <section class="market paper" id="market">
   <div class="wrap">
@@ -396,7 +430,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .crew div{padding:22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .crew b{font-family:var(--display);font-size:20px}.crew em{font-style:normal;color:var(--gold);font-size:14px;margin-left:10px}
 .crew p{font-size:14.5px;color:#C9B2AD;margin-top:6px;line-height:1.65}
-@media(max-width:900px){.crew{grid-template-columns:1fr 1fr}.team .lead-p{grid-template-columns:1fr}}@media(max-width:560px){.crew{grid-template-columns:1fr}}
+@media(max-width:900px){.crew{grid-template-columns:1fr 1fr}.team .lead-p{grid-template-columns:1fr}}@media(max-width:560px){.crew{grid-template-columns:1fr}.team .lead-p{padding:26px 22px;gap:28px}.team .big{gap:28px}.team .big span{display:block;margin-top:8px;line-height:1.5}}
 </style>
 <section class="team" id="team">
   <div class="wrap">
@@ -459,6 +493,22 @@ footer{background:#0B0606;color:#9F8782;font-size:14px;padding:28px 0;text-align
 <footer>© 2026 集合石沉浸科技创意制作公司</footer>
 
 <script>
+(function(){
+  /* 手机端菜单：点按钮展开/收起，点菜单项、遮罩、站名或按 Esc 收起；变回宽屏时自动收起 */
+  var bar=document.querySelector('.nav'),menu=document.getElementById('mainnav'),btn=bar.querySelector('.menu-btn');
+  function setMenu(open){
+    bar.classList.toggle('open',open);
+    document.documentElement.classList.toggle('menu-open',open);
+    btn.setAttribute('aria-expanded',open);
+    btn.setAttribute('aria-label',open?'关闭菜单':'打开菜单');
+  }
+  btn.addEventListener('click',function(){setMenu(!bar.classList.contains('open'))});
+  menu.addEventListener('click',function(e){if(e.target===menu||e.target.closest('a'))setMenu(false)});
+  bar.querySelector('.brand').addEventListener('click',function(){setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open')){setMenu(false);btn.focus()}});
+  var wide=window.matchMedia('(min-width:861px)');
+  (wide.addEventListener?wide.addEventListener('change',function(){setMenu(false)}):wide.addListener(function(){setMenu(false)}));
+})();
 document.getElementById('copy').addEventListener('click',function(){
   var b=this,t=document.getElementById('mail').textContent;
   try{navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制邮箱'},1600)},function(){b.textContent='请手动复制'})}catch(e){b.textContent='请手动复制'}
@@ -468,7 +518,8 @@ document.getElementById('copy').addEventListener('click',function(){
 <script>
 /* 微信内自定义分享（JS-SDK）：只在微信里运行。签名接口 /api/wx/sign 和集团站共用同一个服务，
    部署见集团站仓库 jiheshi-group-site 的 server/README.md；本站只需在 nginx 里把 /api/wx/ 反代过去。
-   分享文案只改 SHARE；<head> 里的 og:/description 是给粘贴链接这类不执行 JS 的场景用的，最好同步改。
+   分享文案只改 SHARE；<head> 里的 og:/description 给 QQ、微博等平台的链接预览用（微信不读），最好同步改。
+   注意：只有从公众号菜单/文章、扫码或别人转发的卡片打开本页，转发出去才是卡片；从聊天里的文字链接打开的，微信会降级成链接。
    排查：在微信里打开 ?wxdebug=1，会弹出每一步的结果。 */
 (function(){
   if(!/MicroMessenger/i.test(navigator.userAgent))return;
