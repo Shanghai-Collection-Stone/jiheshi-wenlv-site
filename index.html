@@ -1,9 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" itemscope itemtype="https://schema.org/WebPage">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>集合石沉浸科技官网</title>
+<!-- 分享卡片（微信/QQ/微博等抓取用）：图片必须是 https 绝对地址；改了之后微信会缓存旧卡片，测试时在链接后加 ?v=2 之类的参数 -->
+<meta name="description" content="集合石沉浸科技：沉浸式剧场全案策划与制作。景区提升、商业体沉浸剧场、主题街区、节目与影视置景，提供从策划到落地的全流程解决方案。">
+<link rel="canonical" href="https://wenlv.superboxlink.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="集合石沉浸科技">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://wenlv.superboxlink.com/">
+<meta property="og:title" content="集合石沉浸科技官网">
+<meta property="og:description" content="集合石沉浸科技：沉浸式剧场全案策划与制作。景区提升、商业体沉浸剧场、主题街区、节目与影视置景，提供从策划到落地的全流程解决方案。">
+<meta property="og:image" content="https://wenlv.superboxlink.com/img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="集合石 JIHESHI IMMERSIVE · 沉浸科技">
+<meta name="twitter:card" content="summary">
+<meta itemprop="name" content="集合石沉浸科技官网">
+<meta itemprop="description" content="集合石沉浸科技：沉浸式剧场全案策划与制作。景区提升、商业体沉浸剧场、主题街区、节目与影视置景，提供从策划到落地的全流程解决方案。">
+<meta itemprop="image" content="https://wenlv.superboxlink.com/img/share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
 <style>
 /* 设计计划：一座落幕前的剧场。墨黑为台，朱红为幕，象牙白为纸；金线只做分隔与编号。
@@ -445,6 +463,46 @@ document.getElementById('copy').addEventListener('click',function(){
   var b=this,t=document.getElementById('mail').textContent;
   try{navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制邮箱'},1600)},function(){b.textContent='请手动复制'})}catch(e){b.textContent='请手动复制'}
 });
+</script>
+
+<script>
+/* 微信内自定义分享（JS-SDK）：只在微信里运行。签名接口 /api/wx/sign 和集团站共用同一个服务，
+   部署见集团站仓库 jiheshi-group-site 的 server/README.md；本站只需在 nginx 里把 /api/wx/ 反代过去。
+   分享文案只改 SHARE；<head> 里的 og:/description 是给粘贴链接这类不执行 JS 的场景用的，最好同步改。
+   排查：在微信里打开 ?wxdebug=1，会弹出每一步的结果。 */
+(function(){
+  if(!/MicroMessenger/i.test(navigator.userAgent))return;
+  var SHARE={
+    title:'集合石沉浸科技官网',                                 // 分享给朋友：标题
+    desc:'沉浸式剧场全案策划与制作。景区提升、商业体沉浸剧场、主题街区、节目与影视置景，从策划到落地的全流程解决方案。', // 分享给朋友：描述
+    timeline:'集合石沉浸科技｜沉浸式剧场全案策划与制作',       // 分享到朋友圈：只显示这一行标题
+    img:'https://wenlv.superboxlink.com/img/share.jpg',         // 缩略图：https 绝对地址
+    base:'https://wenlv.superboxlink.com/'                      // 分享出去的链接，必须在 JS 接口安全域名下
+  };
+  var debug=/[?&]wxdebug=1(&|$)/.test(location.search);
+  function fail(msg){if(debug)alert('[微信分享] '+msg);else if(window.console)console.warn('[微信分享]',msg)}
+  // 分享链接带上当前所在的栏目（如 #works），朋友打开直接到那一节；首屏是 #top
+  function link(){var h=location.hash;return SHARE.base+(h&&h!=='#top'?h:'')}
+  function apply(){
+    var l=link();
+    wx.updateAppMessageShareData({title:SHARE.title,desc:SHARE.desc,link:l,imgUrl:SHARE.img});
+    wx.updateTimelineShareData({title:SHARE.timeline,link:l,imgUrl:SHARE.img});
+  }
+  var s=document.createElement('script');
+  s.src='https://res.wx.qq.com/open/js/jweixin-1.6.0.js';
+  s.onerror=function(){fail('JS-SDK 加载失败')};
+  s.onload=function(){
+    fetch('/api/wx/sign?url='+encodeURIComponent(location.href.split('#')[0]),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('签名接口返回 '+r.status);return r.json()})
+      .then(function(c){
+        wx.config({debug:debug,appId:c.appId,timestamp:c.timestamp,nonceStr:c.nonceStr,signature:c.signature,jsApiList:['updateAppMessageShareData','updateTimelineShareData']});
+        wx.ready(function(){apply();window.addEventListener('hashchange',apply)});
+        wx.error(function(e){fail('config 失败：'+(e&&e.errMsg))});
+      })
+      .catch(function(e){fail(e.message||e)});
+  };
+  document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>

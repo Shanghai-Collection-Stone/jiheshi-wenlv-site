@@ -7,6 +7,30 @@
 - 页脚 ICP 备案号暂时留空，拿到后补上
 - www.superboxlink.com 配好 HTTPS 后，把文旅站页脚里指向集团官网的链接从 http 改成 https
 
+## 微信分享卡片
+
+和集团站（jiheshi-group-site）同一套做法，共用集团站的签名服务。
+
+- 粘贴链接到聊天：读 `index.html` `<head>` 里的 description / og 标签，分享图是 `img/share.jpg`（600×600）。
+- 在微信里点「…」分享：用 JS-SDK 定制，签名接口 `/api/wx/sign` 用的是集团站服务器上的 `wx-share-sign` 服务，本仓库不另部署。
+- 改分享文案：改 `index.html` 末尾脚本里的 `SHARE`，`<head>` 里的 og 标签最好同步改。
+
+首次接入需要（服务本身的部署见集团站仓库 `server/README.md`）：
+
+1. 公众号后台「JS 接口安全域名」加上 `wenlv.superboxlink.com`，把后台给的 `MP_verify_*.txt` 手动传到站点根目录。部署脚本已加保护规则，不会被删。
+2. 签名服务的 `ALLOWED_HOSTS` 里要有 `wenlv.superboxlink.com`（服务默认值已包含）。
+3. 宝塔「网站 → wenlv.superboxlink.com → 设置 → 配置文件」的 `server { … }` 里，放在其他 `location` 前面：
+
+   ```nginx
+   location ^~ /api/wx/ {
+       proxy_pass http://127.0.0.1:3901;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+   }
+   ```
+
+4. 在微信里打开 `https://wenlv.superboxlink.com/?wxdebug=1`，弹出 `config:ok` 即接通。
+
 ## 自动部署
 
 参照 company-index：推送到 `main` 后，上海 self-hosted runner 拉取代码，用 `.github/scripts/deploy-static.sh` 把静态文件 rsync 到宝塔站点目录（工作流：`.github/workflows/deploy-shanghai.yml`，也可在 Actions 页面手动触发）。
