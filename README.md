@@ -11,8 +11,9 @@
 
 和集团站（jiheshi-group-site）同一套做法，共用集团站的签名服务。
 
-- 粘贴链接到聊天：读 `index.html` `<head>` 里的 description / og 标签，分享图是 `img/share.jpg`（600×600）。
+- 在微信聊天里直接发网址：对方看到的只是一条文字链接，微信不读 og 标签。`<head>` 里的 description / og 标签和 `img/share.jpg`（600×600）是给 QQ、微博、飞书等平台预览用的。
 - 在微信里点「…」分享：用 JS-SDK 定制，签名接口 `/api/wx/sign` 用的是集团站服务器上的 `wx-share-sign` 服务，本仓库不另部署。
+- 能出卡片的前提：网页要从公众号菜单或文章、扫二维码、别人转发来的卡片打开，再点「…」转发。从聊天里点文字链接打开的网页，转发出去会被微信降级成一条链接，接口都返回 ok 也一样；电脑版微信不支持定制分享。所以要推广的链接放进服务号菜单，或印成二维码。
 - 改分享文案：改 `index.html` 末尾脚本里的 `SHARE`，`<head>` 里的 og 标签最好同步改。
 
 首次接入需要（服务本身的部署见集团站仓库 `server/README.md`）：
@@ -29,7 +30,7 @@
    }
    ```
 
-4. 在微信里打开 `https://wenlv.superboxlink.com/?wxdebug=1`，弹出 `config:ok` 即接通。
+4. 在微信里打开 `https://wenlv.superboxlink.com/?wxdebug=1`，弹出 `config:ok` 即接通。看卡片效果要用手机微信扫码打开再转发，别从聊天里的文字链接点开测。
 
 ## 自动部署
 
