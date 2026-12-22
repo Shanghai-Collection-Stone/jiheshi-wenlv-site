@@ -215,170 +215,217 @@ html{scroll-padding-top:68px}
 </section>
 
 <style>
+/* 案例介绍：顶部一面海报墙（点海报跳到下面对应项目），往下按六个板块逐个展开；每个项目一个“台口”框，照片和视频在框里轮播 */
 .works{background:var(--stage)}
-.cat{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.cat b{font-family:var(--latin);font-weight:500;font-size:44px;color:var(--gold);line-height:1}
-.cat h3{font-size:clamp(22px,2.6vw,30px)}.cat span{font-family:var(--latin);letter-spacing:.2em;font-size:14px;color:#B79C97;text-transform:uppercase}
-.bill{display:grid;grid-template-columns:1.15fr .85fr;gap:0;margin-top:26px;background:var(--ink);border:1px solid var(--line)}
-.bill.flip{grid-template-columns:.85fr 1.15fr}.bill.flip .ph{order:2}
-.bill .ph{position:relative;overflow:hidden;min-height:320px}
-.bill .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
-.bill:hover .ph img{transform:scale(1.04)}
-.bill .tx{padding:34px 36px}
-.bill .loc{font-size:14px;color:var(--gold);letter-spacing:.12em}
-.bill h4{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.8vw,34px);margin:6px 0 10px;line-height:1.25}
-.bill p{font-size:15.5px;color:#D8C3BE}
-.bill dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line)}
-.bill dt{font-size:13px;color:#B79C97}.bill dd{margin:0;font-family:var(--latin);font-size:24px;color:var(--ivory);line-height:1.2;font-variant-numeric:tabular-nums}
-.thumbs{display:flex;gap:8px;margin-top:20px}.thumbs img{width:50%;aspect-ratio:16/10;object-fit:cover}
-.roll{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.roll li{padding:16px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
-.roll li b{display:block;font-family:var(--display);font-size:17px}.roll li span{color:#B79C97;font-size:13.5px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
-.tiles figure{margin:0;position:relative;overflow:hidden}
-.tiles img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .7s}.tiles figure:hover img{transform:scale(1.06)}
-.tiles figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 10px;background:linear-gradient(0deg,rgba(18,10,10,.95),transparent);font-size:14.5px;line-height:1.45}
-.tiles figcaption small{display:block;color:var(--gold);font-size:12.5px}
-@media(max-width:900px){.bill,.bill.flip{grid-template-columns:1fr}.bill.flip .ph{order:0}.roll{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}
-  /* 海报都是横图：单列时按 16:9 显示，原来 320px 的最小高度会把两侧裁掉（《立夏》标题被切） */
-  .bill .ph{min-height:0;aspect-ratio:16/9}}
-@media(max-width:520px){.bill dl{grid-template-columns:1fr 1fr}.roll{grid-template-columns:1fr}.bill .tx{padding:26px 22px}.cat{margin-top:56px}
-  /* 置景小图两列时太窄，说明改放图下，不再盖住画面 */
-  .tiles{gap:16px 10px}.tiles figcaption{position:static;padding:8px 0 0;background:none;font-size:13.5px}.tiles figcaption small{font-size:12px}}
+.works .lead{font-family:var(--display);font-size:clamp(17px,1.8vw,21px);letter-spacing:.16em;color:var(--gold)}
+/* 筛选 */
+.pw-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.pw-chip{font:inherit;font-size:14.5px;color:#D8C3BE;background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.pw-chip em{font-style:normal;font-family:var(--latin);font-size:15px;color:var(--gold);margin-left:6px}
+.pw-chip:hover{border-color:var(--gold);color:var(--ivory)}
+.pw-chip.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}.pw-chip.on em{color:var(--ink)}
+/* 海报墙 */
+.pw-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px}
+.pw-card{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;text-decoration:none;background:var(--ink);border:1px solid var(--line);transition:transform .35s ease,border-color .35s,box-shadow .35s}
+.pw-card:hover,.pw-card:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.pw-card.hide{display:none}
+.pw-art,.pw-art img{position:absolute;inset:0;width:100%;height:100%}
+.pw-art img{object-fit:cover;transition:transform .8s ease}
+.pw-card:hover .pw-art img{transform:scale(1.06)}
+.pw-meta{position:absolute;left:0;right:0;bottom:0;padding:44px 12px 12px;background:linear-gradient(0deg,rgba(18,10,10,.96) 30%,rgba(18,10,10,0));display:flex;flex-direction:column;gap:2px}
+.pw-meta small,.pw-type small{font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.pw-meta b{font-family:var(--display);font-size:16.5px;line-height:1.35;color:var(--ivory)}
+.pw-meta i,.pw-type i{font-style:normal;font-size:12px;color:#B79C97;line-height:1.4}
+/* 没有素材的项目：做成一张字体海报 */
+.pw-type{position:absolute;inset:0;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 10px 14px;
+  background:radial-gradient(120% 80% at 50% 18%,#8E1424 0%,#5E0C18 46%,#2A0709 100%)}
+.pw-type::before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,184,101,.5);pointer-events:none}
+.pw-type b{flex:1;display:flex;align-items:center;writing-mode:vertical-rl;font-family:var(--display);font-weight:900;font-size:min(28px,calc(64cqh / var(--n,4)));letter-spacing:.08em;white-space:nowrap;color:var(--ivory);margin:8px 0;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.pw-type i{text-align:center}
+/* 板块标题 */
+.cs-cat{margin-top:96px;padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;scroll-margin-top:84px}
+.cs-cat b{font-family:var(--latin);font-weight:500;font-size:44px;color:var(--gold);line-height:1}
+.cs-cat h3{font-size:clamp(22px,2.6vw,30px)}.cs-cat span{font-family:var(--latin);letter-spacing:.2em;font-size:14px;color:#B79C97;text-transform:uppercase}
+.cs-top{margin-left:auto;font-size:13.5px;color:#B79C97;text-decoration:none}.cs-top:hover{color:var(--gold)}
+/* 项目 */
+.case{display:grid;grid-template-columns:1.3fr .7fr;margin-top:26px;background:var(--ink);border:1px solid var(--line);scroll-margin-top:84px}
+.case.flip{grid-template-columns:.7fr 1.3fr}.case.flip .case-media{order:2}
+.case:target{animation:caseflash 1.6s ease-out}
+@keyframes caseflash{0%,30%{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}100%{border-color:var(--line);box-shadow:none}}
+.case-media{min-width:0;padding:14px;display:flex;flex-direction:column}
+.case-stage{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.cs-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.cs-slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.cs-slide .bg{position:absolute;inset:-8%;width:116%;max-width:none;max-height:none;height:116%;object-fit:cover;filter:blur(22px) brightness(.45) saturate(1.1)}
+.cs-slide .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cs-slide.on img.fg{animation:kb 9s ease-out both}
+@keyframes kb{from{transform:scale(1.035)}to{transform:scale(1)}}
+.cs-nav{position:absolute;top:50%;width:42px;height:58px;margin-top:-29px;border:0;background:rgba(18,10,10,.55);color:var(--ivory);font-size:34px;line-height:1;cursor:pointer;opacity:.8;transition:opacity .2s,background .2s}
+.cs-nav:hover{opacity:1;background:rgba(122,15,30,.85)}.cs-nav.prev{left:0}.cs-nav.next{right:0}
+.cs-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;padding:0 60px;flex-wrap:wrap}
+.cs-dots button{width:22px;height:3px;padding:0;border:0;background:rgba(245,238,228,.38);cursor:pointer}
+.cs-dots button.on{background:var(--gold)}
+.cs-snd{position:absolute;top:10px;right:10px;font:inherit;font-size:12.5px;padding:4px 10px;border:1px solid rgba(245,238,228,.5);background:rgba(18,10,10,.6);color:var(--ivory);cursor:pointer;display:none}
+.case-stage.vid-on .cs-snd{display:block}
+.cs-snd[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.cs-cap{display:flex;gap:14px;align-items:baseline;margin-top:10px;font-size:13.5px;color:#B79C97}
+.cs-n{font-family:var(--latin);font-size:15px;color:var(--gold);font-variant-numeric:tabular-nums;flex-shrink:0}
+/* 暂无素材的框 */
+.case-stage.is-type{display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 40%,#5E0C18 0%,#2A0709 70%,#160506 100%)}
+.case-stage.is-type::before{content:"";position:absolute;inset:12px;border:1px solid rgba(217,184,101,.4)}
+.cs-type{text-align:center;display:flex;flex-direction:column;gap:10px;padding:20px}
+.cs-type small{font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.cs-type b{font-family:var(--display);font-weight:900;font-size:clamp(30px,4vw,54px);letter-spacing:.12em;line-height:1.2}
+.cs-type i{font-style:normal;font-size:14px;color:#D8C3BE;letter-spacing:.1em}
+.case-tx{padding:34px 34px 30px;min-width:0}
+.case-tx .loc{font-size:14px;color:var(--gold);letter-spacing:.12em}
+.case-tx h4{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px;line-height:1.3}
+.case-tx p{font-size:15.5px;color:#D8C3BE}
+.case-tx dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.case-tx dt{font-size:13px;color:#B79C97}.case-tx dd{margin:0;font-family:var(--latin);font-size:23px;color:var(--ivory);line-height:1.2;font-variant-numeric:tabular-nums}
+/* 只有名字的项目：框和文字并成一行，矮一些 */
+.case.slim .case-stage{aspect-ratio:16/7}
+.case.slim .case-tx{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:1100px){.pw-wall{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.case,.case.flip{grid-template-columns:1fr}.case.flip .case-media{order:0}.case-tx{padding:8px 22px 26px}.case.slim .case-stage{aspect-ratio:16/8}}
+@media(max-width:760px){.pw-wall{grid-template-columns:repeat(3,1fr);gap:10px}.cs-cat{margin-top:64px}.cs-top{margin-left:0;width:100%}}
+@media(max-width:480px){.pw-wall{grid-template-columns:repeat(2,1fr)}.case-media{padding:10px}.case-tx dl{grid-template-columns:1fr 1fr}.cs-nav{width:34px;height:48px;margin-top:-24px;font-size:28px}}
+@media (prefers-reduced-motion:reduce){.cs-slide.on img.fg{animation:none}}
+.case-stage.many .cs-dots{display:none}
+.case-stage.tall{aspect-ratio:6/5}
+@media(max-width:760px){.case-stage.tall{aspect-ratio:4/5}}
 </style>
 <section class="works" id="works">
   <div class="wrap">
     <p class="eyebrow">Selected Works</p>
-    <h2 class="h2">案例板块</h2>
-    <p class="lead">五类项目，从整座街区到一间片场。每个项目给出场地、演员、容量、时长这些可以直接对照的参数。</p>
-
-    <style>.reel{margin-top:44px;border:1px solid var(--line)}.reel video{width:100%;aspect-ratio:16/9;display:block;background:#000}.reel p{padding:12px 18px;font-size:14.5px;color:#D8C3BE}</style>
-    <div class="reel"><video controls playsinline preload="metadata" poster="img/reel_poster.jpg" src="media/showreel.mp4"></video><p>演出现场：古风街巷、武戏、舞狮与观众互动（60 秒）</p></div>
-
-    <div class="cat"><b>01</b><h3>文商旅沉浸式互动街区</h3><span>Culture · Retail · Tourism Districts</span></div>
-    <article class="bill">
-      <div class="ph"><img src="img/qilu.jpg" alt="《风起临淄·齐鲁春城》概念图：暮色下的齐国都城城门"></div>
-      <div class="tx">
-        <p class="loc">济南 · 章丘埠村 4A 级景区综合提升项目</p>
-        <h4>风起临淄 · 齐鲁春城</h4>
-        <p>大型沉浸式互动剧场体验馆。玩家扮演初出茅庐的士子，自市井、书院、军营一路上到宫殿，四层楼对应四段身份的进阶，最终在“齐王盛宴”里走向多重结局。</p>
-        <dl><div><dt>总面积</dt><dd>6500㎡</dd></div><div><dt>单层容量</dt><dd>200 人</dd></div><div><dt>全天峰值</dt><dd>3200 人</dd></div><div><dt>体验时长</dt><dd>120 分钟</dd></div><div><dt>楼层</dt><dd>4 层</dd></div><div><dt>核心剧目</dt><dd>4 部</dd></div></dl>
-        <p class="note">F1 管子审案 · F2 稷下争鸣 · F3 守城之战 · F4 齐王盛宴</p>
-      </div>
-    </article>
-    <article class="bill flip">
-      <div class="ph"><img src="img/yunding.jpg" alt="《云顶剑宫》概念图：金色光柱中的巨剑与仙境宫殿"></div>
-      <div class="tx">
-        <p class="loc">东方仙侠主题 · 文旅目的地方案</p>
-        <h4>云顶剑宫</h4>
-        <p>沉浸式东方仙侠文旅圣地，打造流光溢彩的“金碧仙境”与史诗级修仙世界。方案含水晶浮岛中庭、古剑集市、灵树珍宝阁三处核心场景，各自完成效果图、3D 白模、材质尺寸规范与多角度视图。</p>
-        <div class="thumbs"><img src="img/yunding2.jpg" alt="古剑集市场景效果图"><img src="img/qilu2.jpg" alt="齐鲁春城四层剖面图：市井、书院、军营、宫殿"></div>
-      </div>
-    </article>
-
-    <div class="cat"><b>02</b><h3>大型沉浸式演艺剧场</h3><span>Large-scale Immersive Performance</span></div>
-    <article class="bill">
-      <div class="ph"><img src="img/qitang.jpg" alt="启唐城夜景：水岸边的唐风建筑与拱桥"></div>
-      <div class="tx">
-        <p class="loc">江苏 · 南通启东</p>
-        <h4>启唐城沉浸乐园</h4>
-        <p>二万平方米的唐风沉浸乐园，百名演员同场，单场可容纳千名玩家。</p>
-        <dl><div><dt>场地规模</dt><dd>20000㎡</dd></div><div><dt>演员</dt><dd>100 人</dd></div><div><dt>可容纳</dt><dd>1000 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>营业时间</dt><dd>9:30–21:00</dd></div><div><dt>票价</dt><dd>120 / 468</dd></div></dl>
-        <p class="note">票价为门票 120 元、沉浸票 468 元。</p>
-      </div>
-    </article>
-    <article class="bill flip">
-      <div class="ph"><img src="img/luo.jpg" alt="《遇见罗贯中》海报"></div>
-      <div class="tx">
-        <p class="loc">山东 · 泰安东平县罗贯中园</p>
-        <h4>遇见罗贯中</h4>
-        <p>三层递进演绎的沉浸互动剧场，白天亲子研学，入夜灯光秀与实景演出接续。</p>
-        <dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>50 人</dd></div><div><dt>可容纳</dt><dd>200 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>客单价</dt><dd>198 元</dd></div></dl>
-      </div>
-    </article>
-    <div class="reel" style="margin:0 0 44px"><video controls playsinline preload="metadata" poster="img/luo_poster.jpg" src="media/luoguanzhong.mp4"></video><p>《遇见罗贯中》宣传片</p></div>
-    <article class="bill">
-      <div class="ph"><img src="img/lixia.jpg" alt="《立夏》海报"></div>
-      <div class="tx">
-        <p class="loc">安徽 · 金寨</p>
-        <h4>立夏</h4>
-        <p>爱国主义主题沉浸剧。原址实景、身临其境，2023 年 9 月 30 日首演。</p>
-        <dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>40 人</dd></div><div><dt>可容纳</dt><dd>150 人</dd></div><div><dt>单场时长</dt><dd>90 分钟</dd></div><div><dt>营业时间</dt><dd>9:30–21:00</dd></div><div><dt>票价</dt><dd>120 / 468</dd></div></dl>
-      </div>
-    </article>
-    <ul class="roll">
-      <li><b>《青天鉴》《极乐黄泉》</b><span>四川崇州街子古镇 · 全域沉浸文旅景区</span></li>
-      <li><b>《雨林部落呀诺达探秘》</b><span>海南呀诺达雨林 · 全域沉浸文旅景区</span></li>
-      <li><b>长安十二时辰主题街区</b><span>陕西西安 · 全域沉浸文旅景区</span></li>
-      <li><b>《民国欢乐小镇》</b><span>贵州 · 景区沉浸剧场</span></li>
-      <li><b>《青天鉴之太平长安》</b><span>中山影视城 · 景区沉浸剧场</span></li>
-      <li><b>《卧龙秘宝》</b><span>四川邛崃平乐古镇 · 大沉浸剧场</span></li>
-      <li><b>《狐妖小红娘》主题景区</b><span>浙江杭州 · 景区沉浸剧场</span></li>
-      <li><b>《天涯明月刀》主题街区</b><span>福建龙岩 · 景区沉浸剧场</span></li>
-      <li><b>《印象·刘三姐》</b><span>桂林阳朔 · 全域沉浸文旅景区</span></li>
-      <li><b>《长安十二诀》</b><span>象山影视城唐城 · 大沉浸剧场</span></li>
-      <li><b>《锦门民国小镇》</b><span>成都 · 大沉浸剧场</span></li>
-      <li><b>《拈花一笑》实景演艺</b><span>无锡拈花湾 · 大沉浸剧场</span></li>
-    </ul>
-
-    <div class="reel" style="margin:44px 0 0"><video controls playsinline preload="metadata" poster="img/env_poster.jpg" src="media/env_drama.mp4"></video><p>环境式戏剧 · 演出现场</p></div>
-
-    <div class="cat"><b>03</b><h3>沉浸式恋爱陪伴剧场</h3><span>Immersive Romance Theatre</span></div>
-    <article class="bill">
-      <div class="ph"><img src="img/menghui.jpg" alt="《梦回大唐》海报"></div>
-      <div class="tx">
-        <p class="loc">上海 · 虹桥</p>
-        <h4>梦回大唐</h4>
-        <p>6000 平方米古风沉浸式演绎，再造一条长安的街。</p>
-        <dl><div><dt>场地规模</dt><dd>6000㎡</dd></div><div><dt>演员</dt><dd>50 人</dd></div><div><dt>可容纳</dt><dd>200 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>每日场次</dt><dd>4 场</dd></div><div><dt>票价</dt><dd>498 元</dd></div></dl>
-      </div>
-    </article>
-    <div class="reel" style="margin:0 0 16px"><video controls playsinline preload="metadata" poster="img/menghui_promo_poster.jpg" src="media/menghui_promo.mp4"></video><p>《梦回大唐》宣传片（约 1 分钟）</p></div>
-    <div class="reel" style="margin:0 0 16px"><video controls playsinline preload="metadata" poster="img/menghui_film_poster.jpg" src="media/menghui_film.mp4"></video><p>《梦回大唐》纪录短片：主创访谈、演出现场与玩家评价（约 3 分钟）</p></div>
-    <style>.clips{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 44px}.clips.three{grid-template-columns:repeat(3,1fr)}.clips .reel{margin:0}@media(max-width:860px){.clips,.clips.three{grid-template-columns:1fr}}</style>
-    <div class="clips">
-      <div class="reel"><video controls playsinline preload="metadata" poster="img/stage_a_poster.jpg" src="media/stage_a.mp4"></video><p>《梦回大唐》演出现场 · 观众席视角</p></div>
-      <div class="reel"><video controls playsinline preload="metadata" poster="img/stage_b_poster.jpg" src="media/stage_b.mp4"></video><p>《梦回大唐》演出现场 · 演员独角戏</p></div>
-    </div>
-    <article class="bill flip">
-      <div class="ph"><img src="img/jianli.jpg" alt="《长夜无昼3·渐黎》海报"></div>
-      <div class="tx">
-        <p class="loc">沉浸剧场</p>
-        <h4>长夜无昼 3 · 渐黎</h4>
-        <p>小规模、高陪伴的沉浸剧场。25 位演员对 20 位玩家，一场演满三小时。</p>
-        <dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>25 人</dd></div><div><dt>可容纳</dt><dd>20 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>每日场次</dt><dd>4 场</dd></div><div><dt>票价</dt><dd>798 元</dd></div></dl>
-      </div>
-    </article>
-
-    <div class="cat"><b>04</b><h3>VR 剧本杀</h3><span>VR Murder Mystery</span></div>
-    <div class="clips">
-      <div class="reel"><video controls playsinline preload="metadata" poster="img/vr_a_poster.jpg" src="media/vr_a.mp4"></video><p>VR 剧本杀 · 媒体报道</p></div>
-      <div class="reel"><video controls playsinline preload="metadata" poster="img/vr_b_poster.jpg" src="media/vr_b.mp4"></video><p>VR 剧本杀 · 门店探访</p></div>
+    <h2 class="h2">案例介绍</h2>
+    <p class="lead">总制作 / 参与制作 / 监制 / 出品项目</p>
+    <div class="pw-chips" role="group" aria-label="按板块筛选"><button type="button" class="pw-chip on" data-f="all">全部<em>24</em></button><button type="button" class="pw-chip" data-f="wenlv">文旅演出<em>10</em></button><button type="button" class="pw-chip" data-f="rpg">沉浸式 RPG 剧场<em>5</em></button><button type="button" class="pw-chip" data-f="romance">恋爱陪伴剧场<em>3</em></button><button type="button" class="pw-chip" data-f="env">环境式戏剧<em>1</em></button><button type="button" class="pw-chip" data-f="variety">综艺与节目制作<em>3</em></button><button type="button" class="pw-chip" data-f="tech">沉浸技术开发<em>2</em></button></div>
+    <div class="pw-wall">
+      <a class="pw-card" href="#case-qilu" data-cat="wenlv" aria-label="《齐鲁春秋城》，文旅演出"><span class="pw-art"><img src="img/qilu.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>文旅演出</small><b>《齐鲁春秋城》</b></span></a>
+      <a class="pw-card is-type" href="#case-xinghuo" data-cat="wenlv" aria-label="《星火济南》，文旅演出"><span class="pw-type"><small>文旅演出</small><b style="--n:4">星火济南</b><i>JIHESHI</i></span></a>
+      <a class="pw-card" href="#case-fenghua" data-cat="wenlv" aria-label="《济南风华四季街区》，文旅演出"><span class="pw-art"><img src="img/cases/fenghua-2.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>文旅演出</small><b>《济南风华四季街区》</b></span></a>
+      <a class="pw-card" href="#case-luo" data-cat="wenlv" aria-label="《遇见罗贯中》，文旅演出"><span class="pw-art"><img src="img/luo.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>文旅演出</small><b>《遇见罗贯中》</b></span></a>
+      <a class="pw-card" href="#case-lixia" data-cat="wenlv" aria-label="《立夏》，文旅演出"><span class="pw-art"><img src="img/lixia.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>文旅演出</small><b>《立夏》</b></span></a>
+      <a class="pw-card" href="#case-xinshijie" data-cat="wenlv" aria-label="《新世界：破笼之宴》，文旅演出"><span class="pw-art"><img src="img/cases/xsj-wall.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>文旅演出</small><b>《新世界：破笼之宴》</b></span></a>
+      <a class="pw-card is-type" href="#case-yonggan-park" data-cat="wenlv" aria-label="芒果乐园《勇敢的世界》，文旅演出"><span class="pw-type"><small>文旅演出</small><b style="--n:5">勇敢的世界</b><i>芒果乐园</i></span></a>
+      <a class="pw-card is-type" href="#case-mingxing" data-cat="wenlv" aria-label="青春芒果城《明星大侦探》，文旅演出"><span class="pw-type"><small>文旅演出</small><b style="--n:5">明星大侦探</b><i>青春芒果城</i></span></a>
+      <a class="pw-card is-type" href="#case-mishi-city" data-cat="wenlv" aria-label="青春芒果城《密室大逃脱》，文旅演出"><span class="pw-type"><small>文旅演出</small><b style="--n:5">密室大逃脱</b><i>青春芒果城</i></span></a>
+      <a class="pw-card is-type" href="#case-juedi" data-cat="wenlv" aria-label="南京华谊兄弟电影小镇《绝地战场》，文旅演出"><span class="pw-type"><small>文旅演出</small><b style="--n:4">绝地战场</b><i>南京华谊兄弟电影小镇</i></span></a>
+      <a class="pw-card" href="#case-menghui" data-cat="rpg" aria-label="《梦回大唐》，沉浸式 RPG 剧场"><span class="pw-art"><img src="img/menghui.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>RPG 剧场</small><b>《梦回大唐》</b></span></a>
+      <a class="pw-card is-type" href="#case-jiuzhou" data-cat="rpg" aria-label="《九州志》，沉浸式 RPG 剧场"><span class="pw-type"><small>RPG 剧场</small><b style="--n:3">九州志</b><i>JIHESHI</i></span></a>
+      <a class="pw-card" href="#case-zuihou" data-cat="rpg" aria-label="《最后一夜》，沉浸式 RPG 剧场"><span class="pw-art"><img src="img/cases/zuihou-11.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>RPG 剧场</small><b>《最后一夜》</b></span></a>
+      <a class="pw-card" href="#case-mobius" data-cat="rpg" aria-label="《莫比乌斯之夜》，沉浸式 RPG 剧场"><span class="pw-art"><img src="img/cases/mobius-1.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>RPG 剧场</small><b>《莫比乌斯之夜》</b></span></a>
+      <a class="pw-card" href="#case-nishang" data-cat="rpg" aria-label="《逆熵纪元》，沉浸式 RPG 剧场"><span class="pw-art"><img src="img/cases/nishang-2.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>RPG 剧场</small><b>《逆熵纪元》</b></span></a>
+      <a class="pw-card" href="#case-jianli" data-cat="romance" aria-label="《长夜无昼 3.0 · 渐黎》，恋爱陪伴剧场"><span class="pw-art"><img src="img/jianli.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>恋爱陪伴</small><b>《长夜无昼 3.0 · 渐黎》</b></span></a>
+      <a class="pw-card" href="#case-guixu" data-cat="romance" aria-label="《归墟》，恋爱陪伴剧场"><span class="pw-art"><img src="img/cases/guixu-1.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>恋爱陪伴</small><b>《归墟》</b></span></a>
+      <a class="pw-card is-type" href="#case-youleyuan" data-cat="romance" aria-label="《欢迎来到佑乐园》，恋爱陪伴剧场"><span class="pw-type"><small>恋爱陪伴</small><b style="--n:7">欢迎来到佑乐园</b><i>JIHESHI</i></span></a>
+      <a class="pw-card" href="#case-baoyu" data-cat="env" aria-label="《暴雨将至 2》，环境式戏剧"><span class="pw-art"><img src="img/cases/baoyu-1.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>环境式戏剧</small><b>《暴雨将至 2》</b></span></a>
+      <a class="pw-card is-type" href="#case-piaoliang" data-cat="variety" aria-label="爱奇艺《漂亮的战斗》，综艺与节目制作"><span class="pw-type"><small>综艺节目</small><b style="--n:5">漂亮的战斗</b><i>爱奇艺</i></span></a>
+      <a class="pw-card is-type" href="#case-yonggan-show" data-cat="variety" aria-label="《勇敢的世界》，综艺与节目制作"><span class="pw-type"><small>综艺节目</small><b style="--n:5">勇敢的世界</b><i>JIHESHI</i></span></a>
+      <a class="pw-card is-type" href="#case-mishi-show" data-cat="variety" aria-label="芒果 TV《密室大逃脱》，综艺与节目制作"><span class="pw-type"><small>综艺节目</small><b style="--n:5">密室大逃脱</b><i>芒果 TV</i></span></a>
+      <a class="pw-card" href="#case-vr" data-cat="tech" aria-label="《VR 剧本杀》，沉浸技术开发"><span class="pw-art"><img src="img/cases/vr-1.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>沉浸技术</small><b>《VR 剧本杀》</b></span></a>
+      <a class="pw-card" href="#case-zhenren" data-cat="tech" aria-label="《真人绝地求生》，沉浸技术开发"><span class="pw-art"><img src="img/cases/zhenren-poster.jpg" alt="" loading="lazy"></span><span class="pw-meta"><small>沉浸技术</small><b>《真人绝地求生》</b></span></a>
     </div>
 
-    <div class="cat"><b>05</b><h3>综艺与节目制作</h3><span>Variety Show &amp; Program Production</span></div>
-    <style>.txcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.txcards div{border:1px solid var(--line);padding:22px 22px 24px}.txcards small{display:block;color:var(--gold);font-size:12.5px;letter-spacing:.08em;margin-bottom:8px}.txcards b{display:block;font-size:19px;margin-bottom:6px}.txcards p{font-size:14.5px;color:#D8C3BE;margin:0}@media(max-width:860px){.txcards{grid-template-columns:1fr}}</style>
-    <div class="txcards">
-      <div><small>芒果 TV</small><b>《密室大逃脱》</b><p>芒果博物馆线下游戏策划，《青春芒果节》合作项目</p></div>
-      <div><small>节目策划与设备开发</small><b>《勇敢的世界》</b><p>策划及设备开发支持</p></div>
-      <div><small>爱奇艺</small><b>《漂亮的战斗》</b><p>策划与装备设计支持</p></div>
-    </div>
+    <div class="cs-cat" id="cat-wenlv"><b>01</b><h3>文旅演出</h3><span>Cultural Tourism Performance</span><a class="cs-top" href="#works">回到海报墙 ↑</a></div>
+    <article class="case" id="case-qilu"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="主视觉：暮色下的齐国都城城门"><img class="bg" src="img/qilu.jpg" alt="" loading="lazy"><img class="fg" src="img/qilu.jpg" alt="《齐鲁春秋城》主视觉：暮色下的齐国都城城门" loading="lazy"></figure><figure class="cs-slide" data-cap="演艺体系：四大核心剧目"><img class="bg" src="img/cases/qilu-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/qilu-2.jpg" alt="《齐鲁春秋城》演艺体系：四大核心剧目" loading="lazy"></figure><figure class="cs-slide" data-cap="空间剖面：市井、书院、军营、宫殿"><img class="bg" src="img/cases/qilu-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/qilu-3.jpg" alt="《齐鲁春秋城》空间剖面：市井、书院、军营、宫殿" loading="lazy"></figure><figure class="cs-slide" data-cap="3F 军营 · 演武场效果图"><img class="bg" src="img/cases/qilu-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/qilu-4.jpg" alt="《齐鲁春秋城》3F 军营 · 演武场效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="4F 齐国王宫 · 君王宴请效果图"><img class="bg" src="img/cases/qilu-5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/qilu-5.jpg" alt="《齐鲁春秋城》4F 齐国王宫 · 君王宴请效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="终极展演：齐王盛宴与多重结局"><img class="bg" src="img/cases/qilu-6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/qilu-6.jpg" alt="《齐鲁春秋城》终极展演：齐王盛宴与多重结局" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button></div></div><p class="cs-cap"><span class="cs-n">1 / 6</span><span class="cs-t">主视觉：暮色下的齐国都城城门</span></p></div><div class="case-tx"><p class="loc">济南 · 章丘埠村 4A 级景区综合提升项目</p><h4>《齐鲁春秋城》</h4><p>大型沉浸式互动剧场体验馆。玩家扮演初出茅庐的士子，自市井、书院、军营一路上到宫殿，四层楼对应四段身份的进阶，最终在“齐王盛宴”里走向多重结局。</p><dl><div><dt>总面积</dt><dd>6500㎡</dd></div><div><dt>单层容量</dt><dd>200 人</dd></div><div><dt>全天峰值</dt><dd>3200 人</dd></div><div><dt>体验时长</dt><dd>120 分钟</dd></div><div><dt>楼层</dt><dd>4 层</dd></div><div><dt>核心剧目</dt><dd>4 部</dd></div></dl></div></article>
+    <article class="case flip slim" id="case-xinghuo"><div class="case-media"><div class="case-stage is-type" aria-hidden="true"><div class="cs-type"><small>文旅演出</small><b>星火济南</b></div></div></div><div class="case-tx"><p class="loc">文旅演出</p><h4>《星火济南》</h4></div></article>
+    <article class="case" id="case-fenghua"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="1L 百花洲（夏）效果图"><img class="bg" src="img/cases/fenghua-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-2.jpg" alt="《济南风华四季街区》1L 百花洲（夏）效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="1L 百花洲（夏）效果图"><img class="bg" src="img/cases/fenghua-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-1.jpg" alt="《济南风华四季街区》1L 百花洲（夏）效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="1L 秋色晒秋场景效果图"><img class="bg" src="img/cases/fenghua-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-3.jpg" alt="《济南风华四季街区》1L 秋色晒秋场景效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="2L 秋色晒秋场景俯视图"><img class="bg" src="img/cases/fenghua-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-4.jpg" alt="《济南风华四季街区》2L 秋色晒秋场景俯视图" loading="lazy"></figure><figure class="cs-slide" data-cap="2L 济南风华效果图"><img class="bg" src="img/cases/fenghua-5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-5.jpg" alt="《济南风华四季街区》2L 济南风华效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="千佛山（冬）效果图"><img class="bg" src="img/cases/fenghua-6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-6.jpg" alt="《济南风华四季街区》千佛山（冬）效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="千佛山（冬）效果图"><img class="bg" src="img/cases/fenghua-7.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-7.jpg" alt="《济南风华四季街区》千佛山（冬）效果图" loading="lazy"></figure><figure class="cs-slide" data-cap="演艺：风华到站"><img class="bg" src="img/cases/fenghua-8.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-8.jpg" alt="《济南风华四季街区》演艺：风华到站" loading="lazy"></figure><figure class="cs-slide" data-cap="演艺：老舍的济南"><img class="bg" src="img/cases/fenghua-9.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/fenghua-9.jpg" alt="《济南风华四季街区》演艺：老舍的济南" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button><button type="button" aria-label="第 7 张"></button><button type="button" aria-label="第 8 张"></button><button type="button" aria-label="第 9 张"></button></div></div><p class="cs-cap"><span class="cs-n">1 / 9</span><span class="cs-t">1L 百花洲（夏）效果图</span></p></div><div class="case-tx"><p class="loc">济南 · 章丘埠村 4A 级景区街区创作方案</p><h4>《济南风华四季街区》</h4><p>一层走四季，二层看风华。从春日到站，到冬日归心，在一条街里走过济南的一整年。</p></div></article>
+    <article class="case flip" id="case-luo"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="主海报"><img class="bg" src="img/luo.jpg" alt="" loading="lazy"><img class="fg" src="img/luo.jpg" alt="《遇见罗贯中》主海报" loading="lazy"></figure><figure class="cs-slide is-vid" data-cap="宣传片"><img class="bg" src="img/cases/luo-v.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/luo-v.jpg" data-src="media/luoguanzhong.mp4" aria-label="《遇见罗贯中》宣传片"></video></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/luo-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/luo-1.jpg" alt="《遇见罗贯中》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="罗贯中园夜景"><img class="bg" src="img/cases/luo-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/luo-2.jpg" alt="《遇见罗贯中》罗贯中园夜景" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/luo-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/luo-3.jpg" alt="《遇见罗贯中》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/luo-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/luo-4.jpg" alt="《遇见罗贯中》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/luo-5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/luo-5.jpg" alt="《遇见罗贯中》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/luo-6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/luo-6.jpg" alt="《遇见罗贯中》演出剧照" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button><button type="button" aria-label="第 7 张"></button><button type="button" aria-label="第 8 张"></button></div><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 8</span><span class="cs-t">主海报</span></p></div><div class="case-tx"><p class="loc">山东 · 泰安东平县罗贯中园</p><h4>《遇见罗贯中》</h4><p>三层递进演绎的沉浸互动剧场，白天亲子研学，入夜灯光秀与实景演出接续。</p><dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>50 人</dd></div><div><dt>可容纳</dt><dd>200 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>客单价</dt><dd>198 元</dd></div></dl></div></article>
+    <article class="case" id="case-lixia"><div class="case-media"><div class="case-stage many" data-carousel><figure class="cs-slide" data-cap="主海报"><img class="bg" src="img/lixia.jpg" alt="" loading="lazy"><img class="fg" src="img/lixia.jpg" alt="《立夏》主海报" loading="lazy"></figure><figure class="cs-slide is-vid" data-cap="演出片段"><img class="bg" src="img/cases/lixia-va.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/lixia-va.jpg" data-src="media/lixia_a.mp4" aria-label="《立夏》演出片段"></video></figure><figure class="cs-slide" data-cap="演出现场"><img class="bg" src="img/cases/lixia-s1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s1.jpg" alt="《立夏》演出现场" loading="lazy"></figure><figure class="cs-slide is-vid" data-cap="演出片段 · 观众身在戏中"><img class="bg" src="img/cases/lixia-vb.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/lixia-vb.jpg" data-src="media/lixia_b.mp4" aria-label="《立夏》演出片段 · 观众身在戏中"></video></figure><figure class="cs-slide" data-cap="实景街区"><img class="bg" src="img/cases/lixia-s2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s2.jpg" alt="《立夏》实景街区" loading="lazy"></figure><figure class="cs-slide" data-cap="实景街区"><img class="bg" src="img/cases/lixia-s3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s3.jpg" alt="《立夏》实景街区" loading="lazy"></figure><figure class="cs-slide" data-cap="实景街区"><img class="bg" src="img/cases/lixia-s4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s4.jpg" alt="《立夏》实景街区" loading="lazy"></figure><figure class="cs-slide" data-cap="实景街区"><img class="bg" src="img/cases/lixia-s5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s5.jpg" alt="《立夏》实景街区" loading="lazy"></figure><figure class="cs-slide" data-cap="实景村落"><img class="bg" src="img/cases/lixia-s6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s6.jpg" alt="《立夏》实景村落" loading="lazy"></figure><figure class="cs-slide" data-cap="实景街区"><img class="bg" src="img/cases/lixia-s7.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s7.jpg" alt="《立夏》实景街区" loading="lazy"></figure><figure class="cs-slide" data-cap="实景室内"><img class="bg" src="img/cases/lixia-s8.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s8.jpg" alt="《立夏》实景室内" loading="lazy"></figure><figure class="cs-slide" data-cap="实景室内"><img class="bg" src="img/cases/lixia-s9.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/lixia-s9.jpg" alt="《立夏》实景室内" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button><button type="button" aria-label="第 7 张"></button><button type="button" aria-label="第 8 张"></button><button type="button" aria-label="第 9 张"></button><button type="button" aria-label="第 10 张"></button><button type="button" aria-label="第 11 张"></button><button type="button" aria-label="第 12 张"></button></div><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 12</span><span class="cs-t">主海报</span></p></div><div class="case-tx"><p class="loc">安徽 · 金寨</p><h4>《立夏》</h4><p>爱国主义主题沉浸剧。原址实景、身临其境，2023 年 9 月 30 日首演。</p><dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>40 人</dd></div><div><dt>可容纳</dt><dd>150 人</dd></div><div><dt>单场时长</dt><dd>90 分钟</dd></div><div><dt>营业时间</dt><dd>9:30–21:00</dd></div><div><dt>票价</dt><dd>120 / 468</dd></div></dl></div></article>
+    <article class="case flip" id="case-xinshijie"><div class="case-media"><div class="case-stage tall" data-carousel><figure class="cs-slide is-vid" data-cap="玩家视角"><img class="bg" src="img/cases/xsj-vb.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/xsj-vb.jpg" data-src="media/xinshijie_b.mp4" aria-label="《新世界：破笼之宴》玩家视角"></video></figure><figure class="cs-slide is-vid" data-cap="谢幕与送别"><img class="bg" src="img/cases/xsj-va.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/xsj-va.jpg" data-src="media/xinshijie_a.mp4" aria-label="《新世界：破笼之宴》谢幕与送别"></video></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button></div><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 2</span><span class="cs-t">玩家视角</span></p></div><div class="case-tx"><p class="loc">上海</p><h4>《新世界：破笼之宴》</h4><p>民国街区实景里的沉浸式戏剧。玩家抽取身份、加入阵营，散场时演员沿着电车轨道一路相送。</p></div></article>
+    <article class="case slim" id="case-yonggan-park"><div class="case-media"><div class="case-stage is-type" aria-hidden="true"><div class="cs-type"><small>文旅演出</small><b>勇敢的世界</b><i>芒果乐园</i></div></div></div><div class="case-tx"><p class="loc">芒果乐园</p><h4>《勇敢的世界》</h4></div></article>
+    <article class="case flip slim" id="case-mingxing"><div class="case-media"><div class="case-stage is-type" aria-hidden="true"><div class="cs-type"><small>文旅演出</small><b>明星大侦探</b><i>青春芒果城</i></div></div></div><div class="case-tx"><p class="loc">青春芒果城</p><h4>《明星大侦探》</h4></div></article>
+    <article class="case" id="case-mishi-city"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide is-vid" data-cap="活动现场"><img class="bg" src="img/cases/escape-1.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/escape-1.jpg" data-src="media/escape.mp4" aria-label="《密室大逃脱》活动现场"></video></figure><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 1</span><span class="cs-t">活动现场</span></p></div><div class="case-tx"><p class="loc">青春芒果城</p><h4>《密室大逃脱》</h4><p>大型通过式密室大逃脱，百人同场，APP 线上线下互动。</p></div></article>
+    <article class="case flip slim" id="case-juedi"><div class="case-media"><div class="case-stage is-type" aria-hidden="true"><div class="cs-type"><small>文旅演出</small><b>绝地战场</b><i>南京华谊兄弟电影小镇</i></div></div></div><div class="case-tx"><p class="loc">南京华谊兄弟电影小镇</p><h4>《绝地战场》</h4></div></article>
 
-    <div class="reel" style="margin:16px 0 0"><video controls playsinline preload="metadata" poster="img/escape_poster.jpg" src="media/escape.mp4"></video><p>大型通过式密室大逃脱 · 百人同场，APP 线上线下互动</p></div>
+    <div class="cs-cat" id="cat-rpg"><b>02</b><h3>沉浸式 RPG 剧场</h3><span>Immersive RPG Theatre</span><a class="cs-top" href="#works">回到海报墙 ↑</a></div>
+    <article class="case" id="case-menghui"><div class="case-media"><div class="case-stage many" data-carousel><figure class="cs-slide is-vid" data-cap="宣传片"><img class="bg" src="img/menghui_promo_poster.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/menghui_promo_poster.jpg" data-src="media/menghui_promo.mp4" aria-label="《梦回大唐》宣传片"></video></figure><figure class="cs-slide" data-cap="主海报"><img class="bg" src="img/menghui.jpg" alt="" loading="lazy"><img class="fg" src="img/menghui.jpg" alt="《梦回大唐》主海报" loading="lazy"></figure><figure class="cs-slide" data-cap="长安街区"><img class="bg" src="img/cases/mh-s1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s1.jpg" alt="《梦回大唐》长安街区" loading="lazy"></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p1.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p2.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide is-vid" data-cap="演出现场 · 演员独角戏"><img class="bg" src="img/stage_b_poster.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/stage_b_poster.jpg" data-src="media/stage_b.mp4" aria-label="《梦回大唐》演出现场 · 演员独角戏"></video></figure><figure class="cs-slide" data-cap="万宝钱庄"><img class="bg" src="img/cases/mh-s5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s5.jpg" alt="《梦回大唐》万宝钱庄" loading="lazy"></figure><figure class="cs-slide" data-cap="府门"><img class="bg" src="img/cases/mh-s2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s2.jpg" alt="《梦回大唐》府门" loading="lazy"></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p3.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p4.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide is-vid" data-cap="演出现场 · 观众席视角"><img class="bg" src="img/stage_a_poster.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/stage_a_poster.jpg" data-src="media/stage_a.mp4" aria-label="《梦回大唐》演出现场 · 观众席视角"></video></figure><figure class="cs-slide" data-cap="古董铺"><img class="bg" src="img/cases/mh-s3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s3.jpg" alt="《梦回大唐》古董铺" loading="lazy"></figure><figure class="cs-slide" data-cap="古琴"><img class="bg" src="img/cases/mh-s4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s4.jpg" alt="《梦回大唐》古琴" loading="lazy"></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p5.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p6.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide" data-cap="义庄"><img class="bg" src="img/cases/mh-s6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s6.jpg" alt="《梦回大唐》义庄" loading="lazy"></figure><figure class="cs-slide" data-cap="街边小铺"><img class="bg" src="img/cases/mh-s7.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s7.jpg" alt="《梦回大唐》街边小铺" loading="lazy"></figure><figure class="cs-slide is-vid" data-cap="纪录短片：主创访谈、演出现场与玩家评价"><img class="bg" src="img/menghui_film_poster.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/menghui_film_poster.jpg" data-src="media/menghui_film.mp4" aria-label="《梦回大唐》纪录短片：主创访谈、演出现场与玩家评价"></video></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p7.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p7.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide" data-cap="人物照"><img class="bg" src="img/cases/mh-p8.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p8.jpg" alt="《梦回大唐》人物照" loading="lazy"></figure><figure class="cs-slide" data-cap="粮油铺"><img class="bg" src="img/cases/mh-s8.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s8.jpg" alt="《梦回大唐》粮油铺" loading="lazy"></figure><figure class="cs-slide" data-cap="当铺"><img class="bg" src="img/cases/mh-s9.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s9.jpg" alt="《梦回大唐》当铺" loading="lazy"></figure><figure class="cs-slide" data-cap="农舍"><img class="bg" src="img/cases/mh-s10.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s10.jpg" alt="《梦回大唐》农舍" loading="lazy"></figure><figure class="cs-slide" data-cap="街巷"><img class="bg" src="img/cases/mh-s11.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-s11.jpg" alt="《梦回大唐》街巷" loading="lazy"></figure><figure class="cs-slide" data-cap="开业现场"><img class="bg" src="img/cases/mh-p9.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mh-p9.jpg" alt="《梦回大唐》开业现场" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button><button type="button" aria-label="第 7 张"></button><button type="button" aria-label="第 8 张"></button><button type="button" aria-label="第 9 张"></button><button type="button" aria-label="第 10 张"></button><button type="button" aria-label="第 11 张"></button><button type="button" aria-label="第 12 张"></button><button type="button" aria-label="第 13 张"></button><button type="button" aria-label="第 14 张"></button><button type="button" aria-label="第 15 张"></button><button type="button" aria-label="第 16 张"></button><button type="button" aria-label="第 17 张"></button><button type="button" aria-label="第 18 张"></button><button type="button" aria-label="第 19 张"></button><button type="button" aria-label="第 20 张"></button><button type="button" aria-label="第 21 张"></button><button type="button" aria-label="第 22 张"></button><button type="button" aria-label="第 23 张"></button><button type="button" aria-label="第 24 张"></button><button type="button" aria-label="第 25 张"></button></div><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 25</span><span class="cs-t">宣传片</span></p></div><div class="case-tx"><p class="loc">上海 · 虹桥</p><h4>《梦回大唐》</h4><p>6000 平方米古风沉浸式演绎，再造一条长安的街。</p><dl><div><dt>场地规模</dt><dd>6000㎡</dd></div><div><dt>演员</dt><dd>50 人</dd></div><div><dt>可容纳</dt><dd>200 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>每日场次</dt><dd>4 场</dd></div><div><dt>票价</dt><dd>498 元</dd></div></dl></div></article>
+    <article class="case flip slim" id="case-jiuzhou"><div class="case-media"><div class="case-stage is-type" aria-hidden="true"><div class="cs-type"><small>沉浸式 RPG 剧场</small><b>九州志</b></div></div></div><div class="case-tx"><p class="loc">沉浸式 RPG 剧场</p><h4>《九州志》</h4></div></article>
+    <article class="case" id="case-zuihou"><div class="case-media"><div class="case-stage many" data-carousel><figure class="cs-slide" data-cap="主视觉"><img class="bg" src="img/cases/zuihou-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-4.jpg" alt="《最后一夜》主视觉" loading="lazy"></figure><figure class="cs-slide" data-cap="钟楼公演版"><img class="bg" src="img/cases/zuihou-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-1.jpg" alt="《最后一夜》钟楼公演版" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/zuihou-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-2.jpg" alt="《最后一夜》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/zuihou-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-3.jpg" alt="《最后一夜》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="角色：龙裔"><img class="bg" src="img/cases/zuihou-8.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-8.jpg" alt="《最后一夜》角色：龙裔" loading="lazy"></figure><figure class="cs-slide" data-cap="角色：城邦军"><img class="bg" src="img/cases/zuihou-9.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-9.jpg" alt="《最后一夜》角色：城邦军" loading="lazy"></figure><figure class="cs-slide" data-cap="角色：平民"><img class="bg" src="img/cases/zuihou-10.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-10.jpg" alt="《最后一夜》角色：平民" loading="lazy"></figure><figure class="cs-slide" data-cap="演员阵容"><img class="bg" src="img/cases/zuihou-5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-5.jpg" alt="《最后一夜》演员阵容" loading="lazy"></figure><figure class="cs-slide" data-cap="演员阵容"><img class="bg" src="img/cases/zuihou-6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-6.jpg" alt="《最后一夜》演员阵容" loading="lazy"></figure><figure class="cs-slide" data-cap="演员阵容"><img class="bg" src="img/cases/zuihou-7.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-7.jpg" alt="《最后一夜》演员阵容" loading="lazy"></figure><figure class="cs-slide" data-cap="海报"><img class="bg" src="img/cases/zuihou-11.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/zuihou-11.jpg" alt="《最后一夜》海报" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button><button type="button" aria-label="第 7 张"></button><button type="button" aria-label="第 8 张"></button><button type="button" aria-label="第 9 张"></button><button type="button" aria-label="第 10 张"></button><button type="button" aria-label="第 11 张"></button></div></div><p class="cs-cap"><span class="cs-n">1 / 11</span><span class="cs-t">主视觉</span></p></div><div class="case-tx"><p class="loc">墨隐者沉浸式戏剧</p><h4>《最后一夜》</h4></div></article>
+    <article class="case flip" id="case-mobius"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="海报"><img class="bg" src="img/cases/mobius-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mobius-1.jpg" alt="《莫比乌斯之夜》海报" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/mobius-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mobius-4.jpg" alt="《莫比乌斯之夜》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="演出剧照"><img class="bg" src="img/cases/mobius-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mobius-2.jpg" alt="《莫比乌斯之夜》演出剧照" loading="lazy"></figure><figure class="cs-slide" data-cap="角色"><img class="bg" src="img/cases/mobius-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/mobius-3.jpg" alt="《莫比乌斯之夜》角色" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button></div></div><p class="cs-cap"><span class="cs-n">1 / 4</span><span class="cs-t">海报</span></p></div><div class="case-tx"><p class="loc">沉浸式 RPG 剧场</p><h4>《莫比乌斯之夜》</h4></div></article>
+    <article class="case" id="case-nishang"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="剧场空间"><img class="bg" src="img/cases/nishang-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/nishang-1.jpg" alt="《逆熵纪元》剧场空间" loading="lazy"></figure><figure class="cs-slide" data-cap="演出现场"><img class="bg" src="img/cases/nishang-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/nishang-2.jpg" alt="《逆熵纪元》演出现场" loading="lazy"></figure><figure class="cs-slide" data-cap="演员与玩家合影"><img class="bg" src="img/cases/nishang-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/nishang-3.jpg" alt="《逆熵纪元》演员与玩家合影" loading="lazy"></figure><figure class="cs-slide" data-cap="百乐门"><img class="bg" src="img/cases/nishang-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/nishang-4.jpg" alt="《逆熵纪元》百乐门" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button></div></div><p class="cs-cap"><span class="cs-n">1 / 4</span><span class="cs-t">剧场空间</span></p></div><div class="case-tx"><p class="loc">沉浸式 RPG 剧场</p><h4>《逆熵纪元》</h4></div></article>
 
-    <div class="cat"><b>06</b><h3>影视级场景搭建与美术制作</h3><span>Film &amp; TV Set Construction</span></div>
-    <div class="tiles">
-      <figure><img src="img/tegong.jpg" alt="科幻电影《代号特工》场景"><figcaption><small>北京 · 5000㎡</small>科幻电影《代号特工》</figcaption></figure>
-      <figure><img src="img/lianli.jpg" alt="纪录片《廉吏》场景"><figcaption><small>横店 · 6000㎡</small>央视大型纪录片《廉吏》</figcaption></figure>
-      <figure><img src="img/xingluo.jpg" alt="电视剧《星落凝成糖》场景"><figcaption><small>横店 · 3000㎡</small>电视剧《星落凝成糖》</figcaption></figure>
-      <figure><img src="img/shanhe.jpg" alt="电视剧《山河表里》场景施工"><figcaption><small>横店 · 5000㎡</small>电视剧《山河表里》</figcaption></figure>
-      <figure><img src="img/maliang.jpg" alt="电影《神笔马良》片场"><figcaption><small>象山 · 1000㎡</small>电影《神笔马良》片场</figcaption></figure>
-      <figure><img src="img/punk.jpg" alt="科幻朋克场景舱室"><figcaption><small>北京 · 300㎡</small>科幻朋克场景搭建</figcaption></figure>
-      <figure><img src="img/fengqi.jpg" alt="《梦回大唐风起》街景"><figcaption><small>上海 · 2500㎡</small>《梦回大唐风起》</figcaption></figure>
-      <figure><img src="img/nizhong.jpg" alt="短剧《你眼中的世界》霓虹街景"><figcaption><small>北京 · 700㎡</small>短剧《你眼中的世界》</figcaption></figure>
-    </div>
+    <div class="cs-cat" id="cat-romance"><b>03</b><h3>恋爱陪伴剧场</h3><span>Romance & Companion Theatre</span><a class="cs-top" href="#works">回到海报墙 ↑</a></div>
+    <article class="case" id="case-jianli"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="主海报"><img class="bg" src="img/jianli.jpg" alt="" loading="lazy"><img class="fg" src="img/jianli.jpg" alt="《长夜无昼 3.0 · 渐黎》主海报" loading="lazy"></figure></div><p class="cs-cap"><span class="cs-n">1 / 1</span><span class="cs-t">主海报</span></p></div><div class="case-tx"><p class="loc">恋爱陪伴剧场</p><h4>《长夜无昼 3.0 · 渐黎》</h4><p>小规模、高陪伴的沉浸剧场。25 位演员对 20 位玩家，一场演满三小时。</p><dl><div><dt>场地规模</dt><dd>3000㎡</dd></div><div><dt>演员</dt><dd>25 人</dd></div><div><dt>可容纳</dt><dd>20 人</dd></div><div><dt>单场时长</dt><dd>180 分钟</dd></div><div><dt>每日场次</dt><dd>4 场</dd></div><div><dt>票价</dt><dd>798 元</dd></div></dl></div></article>
+    <article class="case flip" id="case-guixu"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="入口"><img class="bg" src="img/cases/guixu-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/guixu-1.jpg" alt="《归墟》入口" loading="lazy"></figure><figure class="cs-slide" data-cap="场景"><img class="bg" src="img/cases/guixu-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/guixu-2.jpg" alt="《归墟》场景" loading="lazy"></figure><figure class="cs-slide" data-cap="场景"><img class="bg" src="img/cases/guixu-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/guixu-3.jpg" alt="《归墟》场景" loading="lazy"></figure><figure class="cs-slide" data-cap="场景"><img class="bg" src="img/cases/guixu-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/guixu-4.jpg" alt="《归墟》场景" loading="lazy"></figure><figure class="cs-slide" data-cap="场景"><img class="bg" src="img/cases/guixu-5.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/guixu-5.jpg" alt="《归墟》场景" loading="lazy"></figure><figure class="cs-slide" data-cap="介绍"><img class="bg" src="img/cases/guixu-6.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/guixu-6.jpg" alt="《归墟》介绍" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button></div></div><p class="cs-cap"><span class="cs-n">1 / 6</span><span class="cs-t">入口</span></p></div><div class="case-tx"><p class="loc">恋爱陪伴剧场</p><h4>《归墟》</h4></div></article>
+    <article class="case slim" id="case-youleyuan"><div class="case-media"><div class="case-stage is-type" aria-hidden="true"><div class="cs-type"><small>恋爱陪伴剧场</small><b>欢迎来到佑乐园</b></div></div></div><div class="case-tx"><p class="loc">恋爱陪伴剧场</p><h4>《欢迎来到佑乐园》</h4></div></article>
+
+    <div class="cs-cat" id="cat-env"><b>04</b><h3>环境式戏剧</h3><span>Environmental Theatre</span><a class="cs-top" href="#works">回到海报墙 ↑</a></div>
+    <article class="case" id="case-baoyu"><div class="case-media"><div class="case-stage tall" data-carousel><figure class="cs-slide" data-cap="演出实景"><img class="bg" src="img/cases/baoyu-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/baoyu-1.jpg" alt="《暴雨将至 2》演出实景" loading="lazy"></figure><figure class="cs-slide is-vid" data-cap="演出现场"><img class="bg" src="img/cases/baoyu-vb.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/baoyu-vb.jpg" data-src="media/baoyu_b.mp4" aria-label="《暴雨将至 2》演出现场"></video></figure><figure class="cs-slide is-vid" data-cap="观众视角"><img class="bg" src="img/cases/baoyu-va.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/baoyu-va.jpg" data-src="media/baoyu_a.mp4" aria-label="《暴雨将至 2》观众视角"></video></figure><figure class="cs-slide" data-cap="舞美设计"><img class="bg" src="img/cases/baoyu-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/baoyu-2.jpg" alt="《暴雨将至 2》舞美设计" loading="lazy"></figure><figure class="cs-slide" data-cap="声光电设计"><img class="bg" src="img/cases/baoyu-3.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/baoyu-3.jpg" alt="《暴雨将至 2》声光电设计" loading="lazy"></figure><figure class="cs-slide" data-cap="效果图"><img class="bg" src="img/cases/baoyu-4.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/baoyu-4.jpg" alt="《暴雨将至 2》效果图" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button><button type="button" aria-label="第 5 张"></button><button type="button" aria-label="第 6 张"></button></div><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 6</span><span class="cs-t">演出实景</span></p></div><div class="case-tx"><p class="loc">环境式戏剧</p><h4>《暴雨将至 2》</h4><p>中央低台，三面围坐，街区布景包围表演区。雨声铺底，逆光勾勒雨线，悬屏切入天气播报；冷光收拢在雨衣人物身上，湿润台面映出雨幕。</p></div></article>
+
+    <div class="cs-cat" id="cat-variety"><b>05</b><h3>综艺与节目制作</h3><span>Variety Show & Program Production</span><a class="cs-top" href="#works">回到海报墙 ↑</a></div>
+    <article class="case" id="case-piaoliang"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="装备设计图 · 彩色频闪"><img class="bg" src="img/cases/piaoliang-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/piaoliang-1.jpg" alt="《漂亮的战斗》装备设计图 · 彩色频闪" loading="lazy"></figure><figure class="cs-slide" data-cap="装备设计图 · 彩色频闪"><img class="bg" src="img/cases/piaoliang-2.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/piaoliang-2.jpg" alt="《漂亮的战斗》装备设计图 · 彩色频闪" loading="lazy"></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button></div></div><p class="cs-cap"><span class="cs-n">1 / 2</span><span class="cs-t">装备设计图 · 彩色频闪</span></p></div><div class="case-tx"><p class="loc">爱奇艺</p><h4>《漂亮的战斗》</h4><p>节目策划与装备设计支持。</p></div></article>
+    <article class="case flip" id="case-yonggan-show"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide" data-cap="头盔、背心与瞄具的设备开发"><img class="bg" src="img/cases/yonggan-1.jpg" alt="" loading="lazy"><img class="fg" src="img/cases/yonggan-1.jpg" alt="《勇敢的世界》头盔、背心与瞄具的设备开发" loading="lazy"></figure></div><p class="cs-cap"><span class="cs-n">1 / 1</span><span class="cs-t">头盔、背心与瞄具的设备开发</span></p></div><div class="case-tx"><p class="loc">综艺与节目制作</p><h4>《勇敢的世界》</h4><p>节目策划及设备开发支持。</p></div></article>
+    <article class="case" id="case-mishi-show"><div class="case-media"><div class="case-stage is-type" aria-hidden="true"><div class="cs-type"><small>综艺与节目制作</small><b>密室大逃脱</b><i>芒果 TV</i></div></div></div><div class="case-tx"><p class="loc">芒果 TV</p><h4>《密室大逃脱》</h4><p>芒果博物馆线下游戏策划，《青春芒果节》合作项目。</p></div></article>
+
+    <div class="cs-cat" id="cat-tech"><b>06</b><h3>沉浸技术开发</h3><span>Immersive Technology</span><a class="cs-top" href="#works">回到海报墙 ↑</a></div>
+    <article class="case" id="case-vr"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide is-vid" data-cap="媒体报道"><img class="bg" src="img/cases/vr-2.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/vr-2.jpg" data-src="media/vr_a.mp4" aria-label="《VR 剧本杀》媒体报道"></video></figure><figure class="cs-slide is-vid" data-cap="门店探访"><img class="bg" src="img/vr_b_poster.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/vr_b_poster.jpg" data-src="media/vr_b.mp4" aria-label="《VR 剧本杀》门店探访"></video></figure><button type="button" class="cs-nav prev" aria-label="上一张">&#8249;</button><button type="button" class="cs-nav next" aria-label="下一张">&#8250;</button><div class="cs-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button></div><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 2</span><span class="cs-t">媒体报道</span></p></div><div class="case-tx"><p class="loc">沉浸技术开发</p><h4>《VR 剧本杀》</h4></div></article>
+    <article class="case flip" id="case-zhenren"><div class="case-media"><div class="case-stage" data-carousel><figure class="cs-slide is-vid" data-cap="体感对战装备与实景场地"><img class="bg" src="img/cases/zhenren-poster.jpg" alt="" loading="lazy"><video class="fg" muted playsinline preload="none" poster="img/cases/zhenren-poster.jpg" data-src="media/zhenren.mp4" aria-label="《真人绝地求生》体感对战装备与实景场地"></video></figure><button type="button" class="cs-snd" aria-pressed="false">开声音</button></div><p class="cs-cap"><span class="cs-n">1 / 1</span><span class="cs-t">体感对战装备与实景场地</span></p></div><div class="case-tx"><p class="loc">沉浸技术开发</p><h4>《真人绝地求生》</h4></div></article>
   </div>
 </section>
+<script>
+/* 案例介绍：海报墙筛选 + 每个项目框里的照片/视频轮播。
+   照片停 5 秒；视频静音自动播放，播完再翻下一张；框滚出屏幕就暂停。视频在翻到它时才开始加载。
+   系统开了“减少动态效果”时不自动翻页、不自动播放，视频显示播放控件。 */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 海报墙筛选
+  var chips=document.querySelectorAll('.pw-chip'),cards=document.querySelectorAll('.pw-card');
+  Array.prototype.forEach.call(chips,function(c){c.addEventListener('click',function(){
+    var f=c.getAttribute('data-f');
+    Array.prototype.forEach.call(chips,function(x){x.classList.toggle('on',x===c)});
+    Array.prototype.forEach.call(cards,function(x){x.classList.toggle('hide',f!=='all'&&x.getAttribute('data-cat')!==f)});
+  })});
+  // 轮播
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'),function(st){
+    var slides=st.querySelectorAll('.cs-slide'),dots=st.querySelectorAll('.cs-dots button'),
+        cap=st.parentNode.querySelector('.cs-cap'),snd=st.querySelector('.cs-snd'),
+        i=0,timer=null,visible=false,sound=false,n=slides.length;
+    function vid(k){return slides[k].querySelector('video')}
+    function stop(){clearTimeout(timer);timer=null;var v=vid(i);if(v)v.pause()}
+    function run(){
+      clearTimeout(timer);
+      if(!visible)return;
+      var v=vid(i);
+      if(v){
+        if(!v.src){v.src=v.getAttribute('data-src');if(reduce)v.controls=true}
+        v.muted=!sound;
+        if(!reduce){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){if(n>1)timer=setTimeout(next,6000)})}
+      }else if(!reduce&&n>1){timer=setTimeout(next,5000)}
+    }
+    function show(k){
+      var old=vid(i);if(old)old.pause();
+      i=(k+n)%n;
+      for(var j=0;j<n;j++){slides[j].classList.toggle('on',j===i);if(dots[j])dots[j].classList.toggle('on',j===i)}
+      st.classList.toggle('vid-on',!!vid(i));
+      if(cap){cap.querySelector('.cs-n').textContent=(i+1)+' / '+n;cap.querySelector('.cs-t').textContent=slides[i].getAttribute('data-cap')}
+      var v=vid(i);if(v&&v.src&&!reduce){try{v.currentTime=0}catch(e){}}
+      run();
+    }
+    function next(){show(i+1)}
+    Array.prototype.forEach.call(slides,function(s,k){
+      var v=s.querySelector('video');
+      if(v)v.addEventListener('ended',function(){if(k===i&&n>1&&!reduce)next();else if(k===i&&!reduce){v.currentTime=0;v.play()}});
+    });
+    var p=st.querySelector('.prev'),nx=st.querySelector('.next');
+    if(p)p.addEventListener('click',function(){show(i-1)});
+    if(nx)nx.addEventListener('click',next);
+    Array.prototype.forEach.call(dots,function(d,k){d.addEventListener('click',function(){show(k)})});
+    if(snd)snd.addEventListener('click',function(){
+      sound=!sound;snd.setAttribute('aria-pressed',sound);snd.textContent=sound?'关声音':'开声音';
+      var v=vid(i);if(v){v.muted=!sound;if(v.paused&&!reduce)v.play()}
+    });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){
+        visible=e.isIntersecting;if(visible)run();else stop();
+      })},{threshold:.35}).observe(st);
+    }else{visible=true}
+    show(0);
+  });
+})();
+</script>
 
 <style>
 .market .g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
