@@ -126,6 +126,9 @@ home=tpl.replace('{{CSS}}',CSS).replace('{{NAV}}',nav('index.html')).replace('{{
 open(ROOT+'index.html','w',encoding='utf-8').write(home)
 
 head=tpl[:tpl.index('</head>')]
+def dots(m):   # 规模示意：{{rooms 下限 上限}}、{{cast 主演下限 主演上限 过线}}
+    k,a=m[1],[int(x) for x in m[2].split()]
+    return f'<div class="{k}" aria-hidden="true">'+'<i class="f"></i>'*a[0]+'<i></i>'*(a[1]-a[0])+('<i class="s"></i>'*a[2] if len(a)>2 else '')+'</div>'
 for f,n,en,cats,bg in PAGES:
     names='、'.join('《'+p['name']+'》' for c in cats for p in items(c))
     title=f'{n}｜集合石沉浸科技'; desc=f'集合石沉浸科技{n}项目：{names}。'
@@ -141,12 +144,16 @@ for f,n,en,cats,bg in PAGES:
             body+='    '+article(p,k%2==1)+'\n'; k+=not p.get('feature')
         bare=[x for x in its if not x.get('media')]
         if bare: body+='    <div class="case-minis">'+''.join(mini(x) for x in bare)+'</div>\n'
-    pg=f'''{h.replace('{{CSS}}',CSS)}</head>
-<body>
-
-{nav(f)}
-
-<section class="sub-hero" id="top">
+    # tools/pages/ 下有同名文件的板块：上半部分是商业逻辑，下半部分是案例
+    biz=ROOT+'tools/pages/'+f; css=CSS; tail='class="works"'; caseh=''
+    if os.path.exists(biz):
+        top=re.sub(r'\{\{(rooms|cast) ([\d ]+)\}\}',dots,open(biz,encoding='utf-8').read().strip())
+        css=CSS.replace('\n<script>',f'\n<link rel="stylesheet" href="{ver("css/biz.css")}">\n<script>',1)
+        tail='class="works" id="cases"'; caseh='    <h2 class="h2">案例展示</h2>\n'
+        desc=re.sub(r'<[^>]+>','',re.search(r'<p class="lead">(.*?)</p>',top)[1])+f'{n}的规模、收入构成、投入、团队与落地流程，以及{names}等案例。'
+        h=re.sub(r'((?:name="description"|property="og:description"|itemprop="description") content=")[^"]*',lambda m:m[1]+E(desc),h)
+    else:
+        top=f'''<section class="sub-hero" id="top">
   <img src="img/{bg}" alt="">
   <div class="veil"></div>
   <div class="wrap">
@@ -154,11 +161,17 @@ for f,n,en,cats,bg in PAGES:
     <h1>{n}</h1>
     <p class="lead">{names}</p>
   </div>
-</section>
+</section>'''
+    pg=f'''{h.replace('{{CSS}}',css)}</head>
+<body>
 
-<section class="works">
+{nav(f)}
+
+{top}
+
+<section {tail}>
   <div class="wrap sub-list">
-{body}  </div>
+{caseh}{body}  </div>
 </section>
 
 {FOOT}
