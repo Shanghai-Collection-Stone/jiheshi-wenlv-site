@@ -12,3 +12,5 @@
 .vscode/
 .idea/
 .nojekyll
+# 生成页面用的脚本和模板
+tools/
