@@ -4,6 +4,7 @@
 import sys, html, re, os, hashlib
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 sys.path.insert(0,ROOT+'tools')
+import intro
 from projects import CATS,P
 E=html.escape
 CAT={c[0]:c for c in CATS}
@@ -143,13 +144,13 @@ for f,n,en,cats,bg in PAGES:
             body+='    '+article(p,k%2==1)+'\n'; k+=not p.get('feature')
         bare=[x for x in its if not x.get('media')]
         if bare: body+='    <div class="case-minis">'+''.join(mini(x) for x in bare)+'</div>\n'
-    # tools/pages/ 下有同名文件的板块：上半部分讲特点、规模、营收，下半部分是案例
-    biz=ROOT+'tools/pages/'+f; css=CSS; tail='class="works"'; caseh=''
-    if os.path.exists(biz):
-        top=re.sub(r'(<h2 class="h2">)(.*?)(</h2>)',brk,open(biz,encoding='utf-8').read().strip())
+    # tools/intro.py 里有资料的板块：上半部分讲方式、规模、营收和服务流程，下半部分是案例
+    biz=f[:-5]; css=CSS; tail='class="works"'; caseh=''
+    if biz in intro.DATA:
+        top=re.sub(r'(<h2 class="h2">)(.*?)(</h2>)',brk,intro.render(biz))
         css=CSS.replace('\n<script>',f'\n<link rel="stylesheet" href="{ver("css/biz.css")}">\n<script>',1)
         tail='class="works" id="cases"'; caseh='    <h2 class="h2">案例展示</h2>\n'
-        desc=re.sub(r'<[^>]+>','',re.search(r'<p class="lead">(.*?)</p>',top)[1])+f'{n}的特点、规模与营收模式，以及{names}等案例。'
+        desc=re.sub(r'<[^>]+>','',re.search(r'<p class="lead">(.*?)</p>',top)[1])+f'{n}的演出方式、规模、营收逻辑与落地流程，以及{names}等案例。'
         h=re.sub(r'((?:name="description"|property="og:description"|itemprop="description") content=")[^"]*',lambda m:m[1]+E(desc),h)
     else:
         top=f'''<section class="sub-hero" id="top">
