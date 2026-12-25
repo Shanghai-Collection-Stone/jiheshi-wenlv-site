@@ -4,7 +4,7 @@
 :root{color-scheme:dark;--ink:#120A0A;--stage:#1D1011;--velvet:#7A0F1E;--red:#C8202B;--ivory:#F5EEE4;--paper:#FBF7F1;--text:#2A1213;--muted:#6D5553;--gold:#D9B865;--line:rgba(217,184,101,.28);
 --display:'Noto Serif SC','Songti SC',serif;--latin:'Cormorant Garamond','Noto Serif SC',serif;--body:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--ivory);font-family:var(--body);font-size:17px;line-height:1.8}
+body{margin:0;font-variant-numeric:lining-nums;background:var(--ink);color:var(--ivory);font-family:var(--body);font-size:17px;line-height:1.8}
 img{max-width:100%;display:block}a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}p{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
