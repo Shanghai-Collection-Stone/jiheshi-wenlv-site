@@ -10,7 +10,7 @@
 这 6 个 html 都由脚本生成，**不要直接改**，改下面的文件后运行 `python3 tools/build.py`（需要 ImageMagick），再把生成结果一起提交：
 
 - `tools/projects.py`：项目名、说明、参数、图片和视频
-- `tools/pages/<页面名>.html`：板块页上半部分的商业逻辑（目前有 romance.html）；没有这个文件的板块页只显示页头和项目
+- `tools/pages/<页面名>.html`：板块页上半部分（特点、规模、营收）；没有这个文件的板块页只显示页头和项目
 - `tools/index.tpl.html`：首页公司介绍、能力、市场、团队各节
 - `tools/build.py`：顶栏、板块页；`tools/contact.html`：联系区与页脚
 - `css/`、`js/`：各页共用的样式和脚本（改完也要重新运行脚本，让页面里的版本号更新）

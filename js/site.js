@@ -26,12 +26,3 @@ document.getElementById('copy').addEventListener('click',function(){
     (on?b:a).setAttribute('aria-current','true');(on?a:b).removeAttribute('aria-current');
   },{rootMargin:'-45% 0px -54% 0px'}).observe(w);
 })();
-/* 板块页的本页目录：标出正在看的一节 */
-(function(){
-  var bar=document.querySelector('.bz-nav .wrap');if(!bar)return;
-  var ls=[].slice.call(bar.querySelectorAll('a')),ts=ls.map(function(a){return document.querySelector(a.getAttribute('href'))}),cur=-2,t=false;
-  function mark(){t=false;var k=-1;ts.forEach(function(e,i){if(e.getBoundingClientRect().top<200)k=i});
-    if(k===cur)return;cur=k;ls.forEach(function(a,i){a.classList.toggle('on',i===k)});
-    if(k>=0)bar.scrollLeft=ls[k].offsetLeft-bar.offsetLeft-bar.clientWidth/2+ls[k].offsetWidth/2}
-  window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(mark)}},{passive:true});mark();
-})();

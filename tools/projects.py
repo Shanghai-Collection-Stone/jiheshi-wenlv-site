@@ -55,7 +55,7 @@ P=[
  dict(id='jianli',cat='romance',name='长夜无昼 3.0 · 渐黎',
   desc='小规模、高陪伴的沉浸剧场。25 位演员对 20 位玩家，一场演满三小时。',
   params=[('场地规模','3000㎡'),('演员','25 人'),('可容纳','20 人'),('单场时长','180 分钟'),('每日场次','4 场'),('票价','798 元')],
-  media=[('i','jianli.jpg','主海报')]),
+  media=[('i','jianli.jpg','主海报'),('i','cases/jianli-3.jpg','场景效果图'),('i','cases/jianli-4.jpg','竹林效果图'),('i','cases/jianli-2.jpg','角色海报'),('i','cases/jianli-1.jpg','竖版海报')]),
  dict(id='guixu',cat='romance',name='归墟',desc='仙魔两界的古风实景剧场，三大创意景观。18 位演员对 15 位观众，互动配比超过一对一。',params=[('场地规模','1650㎡'),('演员','18 人'),('可容纳','15 人')],wall='cases/guixu-1.jpg',
   media=[('i','cases/guixu-1.jpg','入口'),('i','cases/guixu-2.jpg','场景'),('i','cases/guixu-3.jpg','场景'),('i','cases/guixu-4.jpg','场景'),('i','cases/guixu-5.jpg','场景'),('i','cases/guixu-6.jpg','介绍')]),
  dict(id='youleyuan',cat='romance',name='欢迎来到佑乐园'),
